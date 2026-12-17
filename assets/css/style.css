@@ -462,3 +462,135 @@ p { margin: 0 0 1em; }
   .hero-visual { aspect-ratio: 1.35 / 1; max-width: 560px; }
   .hero-car { left: 0; right: 0; }
 }
+
+/* ================= Mobil iyileştirmeler ================= */
+.bottom-nav { display: none; }
+@media (max-width: 760px) {
+  :root { --header-h: 60px; }
+  body { font-size: 15px; padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  .announce { font-size: .74rem; padding: .4em .75rem; line-height: 1.35; }
+  .logo { font-size: 1rem; gap: .45rem; }
+  .logo-img { width: 36px; height: 36px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 11px; }
+
+  /* Alt menü: her zaman görünür */
+  .bottom-nav { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 70;
+    background: rgba(10, 15, 28, .96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  .bottom-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: rgba(255, 255, 255, .68); font-size: .68rem; font-weight: 700; padding: 6px 2px; border-radius: 12px; min-height: 52px; }
+  .bottom-nav a .ic { width: 22px; height: 22px; }
+  .bottom-nav a[aria-current="page"] { color: var(--gold-2); }
+  .bottom-nav a:active { background: rgba(255, 255, 255, .06); }
+  .bottom-nav .bn-wa { color: #25d366; }
+  .wa-float { display: none; }
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
+  /* Hero */
+  .hero { padding-top: calc(var(--header-h) + 22px); padding-bottom: 56px; }
+  .eyebrow { font-size: .68rem; padding: .4em .8em; }
+  .hero h1 { font-size: clamp(1.75rem, 8vw, 2.2rem); margin: .5em 0 .4em; }
+  .hero p.lead { font-size: .93rem; line-height: 1.55; }
+  .hero-cta { margin-top: 1.1rem; gap: .5rem; flex-wrap: nowrap; }
+  .hero-cta .btn { flex: 1 1 0; min-width: 0; padding: .8em .6em; font-size: .86rem; min-height: 44px; }
+  .hero-cta .btn .ic { display: none; }
+  .hero-meta { margin-top: 1rem; gap: .5rem 1rem; font-size: .8rem; }
+  .hero-visual { max-width: 100%; aspect-ratio: 1.75 / 1; margin-top: .5rem; }
+  .hero-visual .ring, .float-card { display: none; }
+  .car-floor { bottom: 4%; }
+
+  /* Bölümler */
+  .section { padding: 44px 0; }
+  .section-head { margin-bottom: 22px; }
+  .section-head h2 { font-size: 1.5rem; }
+  .section-head p { font-size: .92rem; }
+  .section-head .kicker { font-size: .7rem; margin-bottom: .4rem; }
+  .head-row { margin-bottom: 1.1rem; }
+  .head-row .btn { padding: .6em 1em; min-height: 40px; font-size: .82rem; }
+
+  /* Özellikler: 2x2 kompakt */
+  .features { margin-top: -32px; }
+  .features-grid { grid-template-columns: 1fr 1fr; }
+  .feature { padding: .85rem; gap: .6rem; border-right: 1px solid #eceef3 !important; border-bottom: 1px solid #eceef3 !important; flex-direction: column; }
+  .feature:nth-child(2n) { border-right: 0 !important; }
+  .feature:nth-last-child(-n+2) { border-bottom: 0 !important; }
+  .feature .fi { width: 34px; height: 34px; border-radius: 10px; }
+  .feature h3 { font-size: .86rem; }
+  .feature p { font-size: .76rem; }
+
+  /* Hizmetler: 2 sütun kompakt */
+  .services-grid { grid-template-columns: 1fr 1fr; gap: .65rem; }
+  .service-card { padding: .9rem; border-radius: 14px; }
+  .service-card .si { width: 38px; height: 38px; border-radius: 10px; margin-bottom: .6rem; }
+  .service-card .si .ic { width: 20px; height: 20px; }
+  .service-card h3 { font-size: .9rem; margin-bottom: .3em; }
+  .service-card p { font-size: .76rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: .4rem; }
+  .service-foot { flex-direction: column; align-items: flex-start; gap: .15rem; padding-top: .55rem; }
+  .service-foot .price { font-size: .95rem; }
+  .service-foot .price small { font-size: .65rem; }
+  .service-foot .dur { font-size: .72rem; }
+  .service-card .link { font-size: .8rem; margin-top: .5rem; }
+
+  /* Kampanya */
+  .campaign { padding: 22px 18px; gap: 1.1rem; border-radius: 18px; }
+  .campaign h2 { font-size: 1.4rem; }
+  .campaign p { font-size: .9rem; }
+  .campaign .btn { width: 100%; }
+  .countdown { gap: .4rem; }
+  .countdown .cd { padding: .6rem .2rem; border-radius: 12px; }
+  .countdown .cd b { font-size: 1.5rem; }
+  .countdown .cd span { font-size: .62rem; }
+
+  /* Adımlar 2x2 */
+  .steps { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .step { padding: 1rem; }
+  .step::before { font-size: 1.6rem; margin-bottom: .2rem; }
+  .step h3 { font-size: .92rem; }
+  .step p { font-size: .78rem; }
+
+  /* Randevu / iletişim */
+  .booking-info h2 { font-size: 1.5rem; }
+  .info-list { gap: .5rem; margin-top: 1rem; }
+  .info-item { padding: .7rem; gap: .65rem; }
+  .info-item .fi { width: 36px; height: 36px; }
+  .info-item b, .info-item a { font-size: .9rem; }
+  .card-form { padding: 18px; border-radius: 16px; }
+  .form-grid { gap: .7rem; }
+  .field label { font-size: .8rem; margin-bottom: .3rem; }
+  .field input, .field select, .field textarea { min-height: 44px; padding: .7em .85em; }
+  .map-wrap { aspect-ratio: 4 / 3; }
+  .map-bar { padding: .8rem 1rem; }
+  .map-bar .btn { width: 100%; }
+
+  .faq summary { padding: .9rem 0; font-size: .92rem; }
+  .faq details { padding: 0 1rem; }
+  .cta-band { padding: 22px 18px; border-radius: 18px; }
+  .cta-band h2 { font-size: 1.3rem; }
+  .cta-band .btn { width: 100%; }
+  .seo-block h2 { font-size: 1.25rem; }
+  .seo-block p { font-size: .88rem; }
+
+  /* Mağaza */
+  .page-hero { padding: calc(var(--header-h) + 18px) 0 26px; }
+  .page-hero h1 { font-size: 1.6rem; }
+  .page-hero p { font-size: .88rem; }
+  .shop-toolbar { padding: .6rem 0; }
+  .toolbar-row { flex-wrap: nowrap; gap: .5rem; }
+  .search-box { flex: 1 1 auto; }
+  .search-box input, .sort-select { min-height: 42px; }
+  .sort-select { width: 120px; font-size: 14px; padding-right: 2em; }
+  .chips { padding-top: .55rem; }
+  .chip { padding: .45em .85em; font-size: .8rem; }
+  .result-info { margin: 1rem 0 .7rem; font-size: .82rem; }
+  .tag { font-size: .64rem; padding: .25em .5em; }
+  .deal-timer { font-size: .66rem; padding: .3em .4em; }
+  .product-cat { font-size: .64rem; }
+  .drawer-foot { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+
+  .site-footer { padding-top: 40px; }
+  .footer-grid { gap: 1.4rem; }
+}
+@media (max-width: 360px) {
+  .hero-cta { flex-wrap: wrap; }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .bottom-nav a { font-size: .6rem; }
+}
