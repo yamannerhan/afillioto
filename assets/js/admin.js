@@ -335,7 +335,7 @@
       const warn = [];
       if (data.settings.adminHash === DEFAULT_HASH) warn.push('<div class="notice warn"><b>Varsayılan şifre kullanılıyor.</b> Güvenliğiniz için <a href="#" data-go="guvenlik" style="text-decoration:underline">Şifre & Yedek</a> bölümünden hemen değiştirin.</div>');
       if (!gh.ready()) warn.push('<div class="notice warn"><b>GitHub bağlantısı yok.</b> Değişiklikleri siteye yayınlamak için <a href="#" data-go="github" style="text-decoration:underline">GitHub Bağlantısı</a> bölümünü doldurun.</div>');
-      if (/^9050{7,}/.test(String(data.settings.whatsapp))) warn.push('<div class="notice warn"><b>WhatsApp numarası örnek numara.</b> <a href="#" data-go="iletisim" style="text-decoration:underline">WhatsApp & İletişim</a> bölümünden kendi numaranızı girin.</div>');
+      if (/^90500{7,}/.test(String(data.settings.whatsapp))) warn.push('<div class="notice warn"><b>WhatsApp numarası örnek numara.</b> <a href="#" data-go="iletisim" style="text-decoration:underline">WhatsApp & İletişim</a> bölümünden kendi numaranızı girin.</div>');
       warn.push('<div class="notice info"><b>Kampanya:</b> ' + (camp.active ? (t ? 'Aktif · bitmesine ' + t.d + ' gün ' + t.h + ' saat' : 'Süresi dolmuş, sitede gizli') : 'Kapalı') + '</div>');
       warn.push('<div class="notice info"><b>Nasıl çalışır?</b> Yaptığınız her değişiklik önce bu cihazda taslak olarak saklanır. <b>Önizle</b> ile kontrol edin, hazır olunca sağ üstteki <b>Yayınla</b> butonuna basın. Site 1-2 dakika içinde güncellenir.</div>');
       notes.innerHTML = '<h3>Durum</h3><div style="display:grid;gap:.6rem;margin-top:.75rem">' + warn.join('') + '</div>';
@@ -381,7 +381,7 @@
       formPanel(c, 'İletişim', null, [
         { k: 'phone', label: 'Telefon (görünen)', ph: '+90 532 123 45 67' },
         { k: 'email', label: 'E-posta', type: 'email' },
-        { k: 'mapEmbed', label: 'Google Haritalar yerleştirme kodu', type: 'textarea', full: true, help: 'Google Haritalar → işletmeniz → Paylaş → <b>Harita yerleştir</b> → HTML kodunu kopyalayıp buraya yapıştırın.' }
+        { k: 'mapEmbed', label: 'Google Haritalar yerleştirme kodu (isteğe bağlı)', type: 'textarea', full: true, help: 'Boş bırakırsanız harita, Adres alanındaki adresten otomatik gösterilir. İşletmeniz Google Haritalar\'da kayıtlıysa: Paylaş → <b>Harita yerleştir</b> → HTML kodunu buraya yapıştırın.' }
       ], s);
       formPanel(c, 'Sosyal medya', 'Boş bırakılan hesaplar sitede gösterilmez.', [
         { k: 'instagram', label: 'Instagram linki', ph: 'https://instagram.com/afillioto' },

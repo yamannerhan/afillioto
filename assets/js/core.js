@@ -121,7 +121,8 @@
       const v = s[el.dataset.set];
       if (v) el.textContent = v;
     });
-    document.querySelectorAll('[data-tel]').forEach(a => { a.href = 'tel:' + String(s.phone || '').replace(/[^\d+]/g, ''); a.textContent = s.phone; });
+    document.querySelectorAll('[data-tel]').forEach(a => { if (!s.phone) return; a.href = 'tel:' + String(s.phone).replace(/[^\d+]/g, ''); a.textContent = s.phone; });
+    document.querySelectorAll('[data-maplink]').forEach(a => { a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.address || ''); });
     document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + s.email; a.textContent = s.email; });
     const soc = document.querySelector('[data-social]');
     if (soc) {

@@ -1,6 +1,6 @@
 /* AFİLLİOTO – Yönetim paneli */
 body.admin { background: #f2f3f7; }
-.login { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: var(--pad); background: radial-gradient(800px 400px at 80% 0%, rgba(233, 180, 76, .25), transparent 60%), var(--ink); }
+.login { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: var(--pad); background: radial-gradient(800px 400px at 80% 0%, rgba(30, 155, 255, .25), transparent 60%), var(--ink); }
 .login-box { width: min(400px, 100%); background: #fff; border-radius: 22px; padding: 2rem; box-shadow: var(--shadow-lg); display: grid; gap: 1rem; text-align: center; }
 .login-box h1 { font-size: 1.3rem; margin: 0; }
 .login-box .field { text-align: left; }
@@ -15,7 +15,7 @@ body.admin { background: #f2f3f7; }
 .side-nav { display: grid; gap: .2rem; overflow-y: auto; }
 .side-nav button { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; background: none; border: 0; color: rgba(255, 255, 255, .72); padding: .7rem .8rem; border-radius: 10px; font-weight: 600; font-size: .92rem; }
 .side-nav button:hover { background: rgba(255, 255, 255, .06); color: #fff; }
-.side-nav button.active { background: rgba(233, 180, 76, .14); color: var(--gold-2); }
+.side-nav button.active { background: rgba(30, 155, 255, .14); color: var(--gold-2); }
 .side-nav .ic { width: 1.15em; height: 1.15em; }
 .side-logout { margin-top: auto; background: rgba(255, 255, 255, .06); border: 1px solid var(--line); color: rgba(255, 255, 255, .8); border-radius: 10px; padding: .65rem; font-weight: 600; }
 

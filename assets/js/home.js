@@ -105,14 +105,13 @@
     document.head.appendChild(ld);
   }
 
-  // Harita (Google Haritalar "yerleştir" linki)
-  if (s.mapEmbed) {
-    const m = String(s.mapEmbed).match(/src="([^"]+)"/);
-    const src = m ? m[1] : s.mapEmbed;
-    if (/^https:\/\/(www\.)?google\.[a-z.]+\/maps\//.test(src)) {
-      document.getElementById('map').innerHTML = '<iframe src="' + esc(src) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Konum"></iframe>';
-      document.getElementById('mapBox').hidden = false;
-    }
+  // Harita: yerleştirme kodu varsa onu, yoksa adresten otomatik harita
+  {
+    let src = '';
+    if (s.mapEmbed) { const m = String(s.mapEmbed).match(/src="([^"]+)"/); src = m ? m[1] : String(s.mapEmbed).trim(); }
+    if (!/^https:\/\/(www\.)?google\.[a-z.]+\/maps/.test(src) && s.address) src = 'https://www.google.com/maps?q=' + encodeURIComponent(s.address) + '&output=embed';
+    if (src) document.getElementById('map').innerHTML = '<iframe src="' + esc(src) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="AFİLLİOTO konum haritası" allowfullscreen></iframe>';
+    else document.getElementById('konum').hidden = true;
   }
 
   // Footer kategorileri

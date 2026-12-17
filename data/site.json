@@ -1,15 +1,15 @@
 {
   "settings": {
     "siteName": "AFİLLİOTO",
-    "slogan": "Oto Bakım · Oto Kuaför · Lastik · Aksesuar",
-    "heroBadge": "Premium Oto Bakım Merkezi",
+    "slogan": "Mamak / Ankara · Oto Yıkama · Oto Kuaför · Lastik Değişimi",
+    "heroBadge": "Ankara Mamak · Premium Oto Bakım",
     "heroTitle": "Aracınız *afilli*, siz rahat.",
     "heroText": "Detaylı yıkamadan seramik kaplamaya, lastik değişiminden araç parfümüne kadar aracınızla ilgili her şey tek adreste. Randevunuzu WhatsApp'tan saniyeler içinde alın.",
-    "whatsapp": "905000000000",
+    "whatsapp": "905459606922",
     "whatsappMessage": "Merhaba AFİLLİOTO, bilgi almak istiyorum.",
-    "phone": "+90 500 000 00 00",
+    "phone": "0545 960 69 22",
     "email": "info@afillioto.online",
-    "address": "Adresinizi yönetim panelinden girin",
+    "address": "Şahintepe Mah. Anadolu Cad. No: 26/A Mamak / Ankara",
     "mapEmbed": "",
     "hours": "Her gün 08:00 – 20:00",
     "instagram": "",
@@ -18,7 +18,7 @@
     "youtube": "",
     "announcement": "Kış kampanyası başladı! Detaylı iç-dış bakımda %20 indirim.",
     "announcementActive": true,
-    "shipping": "Mağazadan teslim veya kargo ile gönderim",
+    "shipping": "Mağazadan teslim veya Türkiye'nin her yerine kargo",
     "adminHash": "a44d98c0a3a4d07013e6cc7b59dc8925cfb4b487edc80873f7a71640487e568c"
   },
   "campaign": {
@@ -30,50 +30,294 @@
     "buttonText": "Kampanyadan Yararlan"
   },
   "features": [
-    { "icon": "calendar", "title": "Randevulu hizmet", "text": "Sıra beklemeden, size uygun saatte." },
-    { "icon": "shield", "title": "Boyaya zarar vermez", "text": "pH dengeli, profesyonel ürünler." },
-    { "icon": "sparkle", "title": "Detaycı ekip", "text": "Her köşe titizlikle temizlenir." },
-    { "icon": "bag", "title": "Orijinal ürünler", "text": "Mağazada güvenle alışveriş." }
+    {
+      "icon": "calendar",
+      "title": "Randevulu hizmet",
+      "text": "Sıra beklemeden, size uygun saatte."
+    },
+    {
+      "icon": "shield",
+      "title": "Boyaya zarar vermez",
+      "text": "pH dengeli, profesyonel ürünler."
+    },
+    {
+      "icon": "sparkle",
+      "title": "Detaycı ekip",
+      "text": "Her köşe titizlikle temizlenir."
+    },
+    {
+      "icon": "bag",
+      "title": "Orijinal ürünler",
+      "text": "Mağazada güvenle alışveriş."
+    }
   ],
   "services": [
-    { "id": "s1", "icon": "drop", "title": "İç-Dış Detaylı Yıkama", "desc": "Köpüklü ön yıkama, jant temizliği, iç süpürme, torpido ve cam bakımı.", "price": 450, "duration": "60 dk", "active": true },
-    { "id": "s2", "icon": "seat", "title": "Koltuk & Döşeme Temizliği", "desc": "Buharlı derin temizlik ile lekelere ve kötü kokulara son.", "price": 1200, "duration": "3 saat", "active": true },
-    { "id": "s3", "icon": "shield", "title": "Seramik Kaplama", "desc": "Uzun süreli parlaklık ve boya koruması. Su ve kir tutmaz.", "price": 6500, "duration": "1 gün", "active": true },
-    { "id": "s4", "icon": "sparkle", "title": "Pasta & Cila", "desc": "Çizik giderme, hare alma ve derin parlaklık.", "price": 2500, "duration": "4 saat", "active": true },
-    { "id": "s5", "icon": "tire", "title": "Lastik Değişimi & Balans", "desc": "Mevsimlik lastik değişimi, balans ayarı ve lastik oteli.", "price": 600, "duration": "40 dk", "active": true },
-    { "id": "s6", "icon": "engine", "title": "Motor Temizliği", "desc": "Elektronik aksama zarar vermeden güvenli motor bölmesi temizliği.", "price": 500, "duration": "45 dk", "active": true },
-    { "id": "s7", "icon": "spray", "title": "Ozon & Koku Giderme", "desc": "Klima ve kabin dezenfeksiyonu, kalıcı ferahlık.", "price": 350, "duration": "30 dk", "active": true },
-    { "id": "s8", "icon": "film", "title": "Cam Filmi & PPF", "desc": "Isı yalıtımlı cam filmi ve şeffaf boya koruma filmi uygulaması.", "price": 3000, "duration": "1 gün", "active": true }
+    {
+      "id": "s1",
+      "icon": "drop",
+      "title": "İç-Dış Detaylı Yıkama",
+      "desc": "Köpüklü ön yıkama, jant temizliği, iç süpürme, torpido ve cam bakımı.",
+      "price": 450,
+      "duration": "60 dk",
+      "active": true
+    },
+    {
+      "id": "s2",
+      "icon": "seat",
+      "title": "Koltuk & Döşeme Temizliği",
+      "desc": "Buharlı derin temizlik ile lekelere ve kötü kokulara son.",
+      "price": 1200,
+      "duration": "3 saat",
+      "active": true
+    },
+    {
+      "id": "s3",
+      "icon": "shield",
+      "title": "Seramik Kaplama",
+      "desc": "Uzun süreli parlaklık ve boya koruması. Su ve kir tutmaz.",
+      "price": 6500,
+      "duration": "1 gün",
+      "active": true
+    },
+    {
+      "id": "s4",
+      "icon": "sparkle",
+      "title": "Pasta & Cila",
+      "desc": "Çizik giderme, hare alma ve derin parlaklık.",
+      "price": 2500,
+      "duration": "4 saat",
+      "active": true
+    },
+    {
+      "id": "s5",
+      "icon": "tire",
+      "title": "Lastik Değişimi & Balans",
+      "desc": "Mevsimlik lastik değişimi, balans ayarı ve lastik oteli.",
+      "price": 600,
+      "duration": "40 dk",
+      "active": true
+    },
+    {
+      "id": "s6",
+      "icon": "engine",
+      "title": "Motor Temizliği",
+      "desc": "Elektronik aksama zarar vermeden güvenli motor bölmesi temizliği.",
+      "price": 500,
+      "duration": "45 dk",
+      "active": true
+    },
+    {
+      "id": "s7",
+      "icon": "spray",
+      "title": "Ozon & Koku Giderme",
+      "desc": "Klima ve kabin dezenfeksiyonu, kalıcı ferahlık.",
+      "price": 350,
+      "duration": "30 dk",
+      "active": true
+    },
+    {
+      "id": "s8",
+      "icon": "film",
+      "title": "Cam Filmi & PPF",
+      "desc": "Isı yalıtımlı cam filmi ve şeffaf boya koruma filmi uygulaması.",
+      "price": 3000,
+      "duration": "1 gün",
+      "active": true
+    }
   ],
   "categories": [
-    { "id": "c1", "name": "Oto Parfüm", "icon": "perfume" },
-    { "id": "c2", "name": "Bakım Ürünleri", "icon": "spray" },
-    { "id": "c3", "name": "Lastik & Jant", "icon": "tire" },
-    { "id": "c4", "name": "İç Aksesuar", "icon": "seat" },
-    { "id": "c5", "name": "Dış Aksesuar", "icon": "car" },
-    { "id": "c6", "name": "Elektronik", "icon": "bolt" }
+    {
+      "id": "c1",
+      "name": "Oto Parfüm",
+      "icon": "perfume"
+    },
+    {
+      "id": "c2",
+      "name": "Bakım Ürünleri",
+      "icon": "spray"
+    },
+    {
+      "id": "c3",
+      "name": "Lastik & Jant",
+      "icon": "tire"
+    },
+    {
+      "id": "c4",
+      "name": "İç Aksesuar",
+      "icon": "seat"
+    },
+    {
+      "id": "c5",
+      "name": "Dış Aksesuar",
+      "icon": "car"
+    },
+    {
+      "id": "c6",
+      "name": "Elektronik",
+      "icon": "bolt"
+    }
   ],
   "products": [
-    { "id": "p1", "name": "Premium Araç Parfümü – Oud", "category": "c1", "price": 249, "oldPrice": 349, "image": "", "description": "Uzun süre kalıcı, odunsu ve sofistike koku. Havalandırmaya takılır.", "stock": 25, "popular": true, "active": true, "dealEnd": "2027-01-10T23:59" },
-    { "id": "p2", "name": "Seramik Sprey Cila 500 ml", "category": "c2", "price": 399, "oldPrice": 0, "image": "", "description": "Yıkama sonrası sıkıp silin; anında parlaklık ve su itici etki.", "stock": 40, "popular": true, "active": true, "dealEnd": "" },
-    { "id": "p3", "name": "Mikrofiber Kurulama Havlusu", "category": "c2", "price": 189, "oldPrice": 229, "image": "", "description": "1200 GSM, çizik yapmayan ultra emici kurulama havlusu.", "stock": 60, "popular": false, "active": true, "dealEnd": "" },
-    { "id": "p4", "name": "Jant Temizleyici 750 ml", "category": "c3", "price": 279, "oldPrice": 0, "image": "", "description": "Fren tozunu çözen, renk değiştiren aktif formül.", "stock": 30, "popular": true, "active": true, "dealEnd": "" },
-    { "id": "p5", "name": "Deri Koltuk Bakım Kremi", "category": "c4", "price": 329, "oldPrice": 399, "image": "", "description": "Deriyi besler, çatlamayı önler, mat doğal görünüm verir.", "stock": 18, "popular": false, "active": true, "dealEnd": "" },
-    { "id": "p6", "name": "Kablosuz Şarjlı Telefon Tutucu", "category": "c6", "price": 699, "oldPrice": 899, "image": "", "description": "Otomatik kenetlenen, 15W hızlı kablosuz şarjlı tutucu.", "stock": 12, "popular": true, "active": true, "dealEnd": "2027-01-05T23:59" },
-    { "id": "p7", "name": "Araç Parfümü – Fresh Blue", "category": "c1", "price": 199, "oldPrice": 0, "image": "", "description": "Ferah deniz esintisi kokusu.", "stock": 50, "popular": false, "active": true, "dealEnd": "" },
-    { "id": "p8", "name": "Lastik Parlatıcı Jel", "category": "c3", "price": 219, "oldPrice": 0, "image": "", "description": "Saten parlaklık, çamurluğa sıçramaz.", "stock": 35, "popular": false, "active": true, "dealEnd": "" },
-    { "id": "p9", "name": "Bagaj Düzenleyici", "category": "c5", "price": 449, "oldPrice": 549, "image": "", "description": "Katlanabilir, bölmeli, kaymaz tabanlı bagaj organizeri.", "stock": 20, "popular": true, "active": true, "dealEnd": "" }
+    {
+      "id": "p1",
+      "name": "Premium Araç Parfümü – Oud",
+      "category": "c1",
+      "price": 249,
+      "oldPrice": 349,
+      "image": "assets/img/products/p1.jpg",
+      "description": "Uzun süre kalıcı, odunsu ve sofistike koku. Havalandırmaya takılır.",
+      "stock": 25,
+      "popular": true,
+      "active": true,
+      "dealEnd": "2027-01-10T23:59"
+    },
+    {
+      "id": "p2",
+      "name": "Seramik Sprey Cila 500 ml",
+      "category": "c2",
+      "price": 399,
+      "oldPrice": 0,
+      "image": "assets/img/products/p2.jpg",
+      "description": "Yıkama sonrası sıkıp silin; anında parlaklık ve su itici etki.",
+      "stock": 40,
+      "popular": true,
+      "active": true,
+      "dealEnd": ""
+    },
+    {
+      "id": "p3",
+      "name": "Mikrofiber Kurulama Havlusu",
+      "category": "c2",
+      "price": 189,
+      "oldPrice": 229,
+      "image": "assets/img/products/p3.jpg",
+      "description": "1200 GSM, çizik yapmayan ultra emici kurulama havlusu.",
+      "stock": 60,
+      "popular": false,
+      "active": true,
+      "dealEnd": ""
+    },
+    {
+      "id": "p4",
+      "name": "Jant Temizleyici 750 ml",
+      "category": "c3",
+      "price": 279,
+      "oldPrice": 0,
+      "image": "assets/img/products/p4.jpg",
+      "description": "Fren tozunu çözen, renk değiştiren aktif formül.",
+      "stock": 30,
+      "popular": true,
+      "active": true,
+      "dealEnd": ""
+    },
+    {
+      "id": "p5",
+      "name": "Deri Koltuk Bakım Kremi",
+      "category": "c4",
+      "price": 329,
+      "oldPrice": 399,
+      "image": "assets/img/products/p5.jpg",
+      "description": "Deriyi besler, çatlamayı önler, mat doğal görünüm verir.",
+      "stock": 18,
+      "popular": false,
+      "active": true,
+      "dealEnd": ""
+    },
+    {
+      "id": "p6",
+      "name": "Kablosuz Şarjlı Telefon Tutucu",
+      "category": "c6",
+      "price": 699,
+      "oldPrice": 899,
+      "image": "assets/img/products/p6.jpg",
+      "description": "Otomatik kenetlenen, 15W hızlı kablosuz şarjlı tutucu.",
+      "stock": 12,
+      "popular": true,
+      "active": true,
+      "dealEnd": "2027-01-05T23:59"
+    },
+    {
+      "id": "p7",
+      "name": "Araç Parfümü – Fresh Blue",
+      "category": "c1",
+      "price": 199,
+      "oldPrice": 0,
+      "image": "assets/img/products/p7.jpg",
+      "description": "Ferah deniz esintisi kokusu.",
+      "stock": 50,
+      "popular": false,
+      "active": true,
+      "dealEnd": ""
+    },
+    {
+      "id": "p8",
+      "name": "Lastik Parlatıcı Jel",
+      "category": "c3",
+      "price": 219,
+      "oldPrice": 0,
+      "image": "assets/img/products/p8.jpg",
+      "description": "Saten parlaklık, çamurluğa sıçramaz.",
+      "stock": 35,
+      "popular": false,
+      "active": true,
+      "dealEnd": ""
+    },
+    {
+      "id": "p9",
+      "name": "Bagaj Düzenleyici",
+      "category": "c5",
+      "price": 449,
+      "oldPrice": 549,
+      "image": "assets/img/products/p9.jpg",
+      "description": "Katlanabilir, bölmeli, kaymaz tabanlı bagaj organizeri.",
+      "stock": 20,
+      "popular": true,
+      "active": true,
+      "dealEnd": ""
+    }
   ],
   "steps": [
-    { "title": "Randevu alın", "text": "WhatsApp'tan yazın ya da formu doldurun." },
-    { "title": "Aracınızı bırakın", "text": "Ekibimiz ihtiyacı yerinde belirler." },
-    { "title": "Bakım yapılsın", "text": "Profesyonel ürünlerle titiz uygulama." },
-    { "title": "Afilli teslim", "text": "Aracınız pırıl pırıl, kontrol edilerek teslim." }
+    {
+      "title": "Randevu alın",
+      "text": "WhatsApp'tan yazın ya da formu doldurun."
+    },
+    {
+      "title": "Aracınızı bırakın",
+      "text": "Ekibimiz ihtiyacı yerinde belirler."
+    },
+    {
+      "title": "Bakım yapılsın",
+      "text": "Profesyonel ürünlerle titiz uygulama."
+    },
+    {
+      "title": "Afilli teslim",
+      "text": "Aracınız pırıl pırıl, kontrol edilerek teslim."
+    }
   ],
   "faq": [
-    { "q": "Randevusuz gelebilir miyim?", "a": "Gelebilirsiniz; ancak beklememek için WhatsApp üzerinden randevu almanızı öneririz." },
-    { "q": "Detaylı yıkama ne kadar sürer?", "a": "Araç boyutu ve kirliliğe göre ortalama 60–90 dakika sürer." },
-    { "q": "Mağazadan aldığım ürünleri nasıl teslim alırım?", "a": "Sepetinizi WhatsApp ile gönderin; mağazadan teslim veya kargo seçeneklerini birlikte netleştirelim." },
-    { "q": "Lastik oteli hizmetiniz var mı?", "a": "Evet. Mevsimlik lastiklerinizi temiz ve uygun koşullarda saklıyoruz." }
+    {
+      "q": "Randevusuz gelebilir miyim?",
+      "a": "Gelebilirsiniz; ancak beklememek için WhatsApp üzerinden randevu almanızı öneririz."
+    },
+    {
+      "q": "Detaylı yıkama ne kadar sürer?",
+      "a": "Araç boyutu ve kirliliğe göre ortalama 60–90 dakika sürer."
+    },
+    {
+      "q": "Mağazadan aldığım ürünleri nasıl teslim alırım?",
+      "a": "Sepetinizi WhatsApp ile gönderin; mağazadan teslim veya kargo seçeneklerini birlikte netleştirelim."
+    },
+    {
+      "q": "Lastik oteli hizmetiniz var mı?",
+      "a": "Evet. Mevsimlik lastiklerinizi temiz ve uygun koşullarda saklıyoruz."
+    },
+    {
+      "q": "Neredesiniz?",
+      "a": "Ankara Mamak, Şahintepe Mahallesi Anadolu Caddesi No: 26/A adresindeyiz. Sitedeki Konum bölümünden yol tarifi alabilirsiniz."
+    },
+    {
+      "q": "Ankara dışına ürün gönderiyor musunuz?",
+      "a": "Evet. Mağazadaki ürünleri Türkiye'nin her yerine kargo ile gönderiyoruz. Siparişinizi WhatsApp'tan iletmeniz yeterli."
+    }
   ]
 }
