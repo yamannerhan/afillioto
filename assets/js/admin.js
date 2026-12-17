@@ -6,7 +6,7 @@
   const { icon, esc, money, toast, productVisual, discount } = window.AFL;
 
   const LS = { draft: 'afl_draft', dirty: 'afl_dirty', gh: 'afl_github', session: 'afl_admin' };
-  const DEFAULT_HASH = 'a44d98c0a3a4d07013e6cc7b59dc8925cfb4b487edc80873f7a71640487e568c';
+  const DEFAULT_HASH = 'a8d773b5865cc76b46226a63b78ee894f6c83bf1905684b1badb6a4f363a386c';
   const ICON_CHOICES = ['drop', 'sparkle', 'shield', 'seat', 'tire', 'engine', 'spray', 'film', 'perfume', 'car', 'bolt', 'wrench', 'calendar', 'bag', 'clock', 'star', 'gift', 'fire', 'check'];
 
   let data = null;       // çalışan veri
@@ -153,7 +153,7 @@
     { id: 'kategoriler', title: 'Kategoriler', icon: 'film' },
     { id: 'icerik', title: 'Özellik · Adım · SSS', icon: 'sparkle' },
     { id: 'github', title: 'GitHub Bağlantısı', icon: 'bolt' },
-    { id: 'guvenlik', title: 'Şifre & Yedek', icon: 'shield' }
+    { id: 'guvenlik', title: 'Şifre Değiştir & Yedek', icon: 'shield' }
   ];
   function buildNav() {
     $('#sideNav').innerHTML = PAGES.map(p => '<button data-go="' + p.id + '">' + icon(p.icon) + '<span>' + p.title + '</span></button>').join('');
@@ -221,8 +221,9 @@
         if (!gh.ready()) { toast('Fotoğraf yüklemek için önce GitHub bağlantısını kurun'); return; }
         prev.innerHTML = 'Yükleniyor…';
         try {
-          const { b64, dataUrl } = await compress(file);
-          const name = 'assets/img/uploads/' + Date.now().toString(36) + '.webp';
+          const { b64, dataUrl } = await compress(file, inp.dataset.k === 'heroImage' ? 1600 : 1200);
+          const ext = dataUrl.startsWith('data:image/webp') ? 'webp' : dataUrl.startsWith('data:image/png') ? 'png' : 'jpg';
+          const name = 'assets/img/uploads/' + Date.now().toString(36) + '.' + ext;
           await gh.putFile(name, b64, 'Görsel yüklendi');
           inp.value = name; prev.innerHTML = '<img src="' + dataUrl + '" alt="">';
           if (obj) { obj[inp.dataset.k] = name; onChange && onChange(); }
@@ -240,7 +241,7 @@
         const cv = document.createElement('canvas'); cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
         cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
         let dataUrl = cv.toDataURL('image/webp', 0.84);
-        if (!dataUrl.startsWith('data:image/webp')) dataUrl = cv.toDataURL('image/jpeg', 0.85);
+        if (!dataUrl.startsWith('data:image/webp')) dataUrl = cv.toDataURL(/png|webp|gif/.test(file.type) ? 'image/png' : 'image/jpeg', 0.85);
         URL.revokeObjectURL(url);
         res({ dataUrl, b64: dataUrl.split(',')[1] });
       };
@@ -333,7 +334,7 @@
         '</div>';
       const notes = document.createElement('div'); notes.className = 'panel';
       const warn = [];
-      if (data.settings.adminHash === DEFAULT_HASH) warn.push('<div class="notice warn"><b>Varsayılan şifre kullanılıyor.</b> Güvenliğiniz için <a href="#" data-go="guvenlik" style="text-decoration:underline">Şifre & Yedek</a> bölümünden hemen değiştirin.</div>');
+      if (data.settings.adminHash === DEFAULT_HASH) warn.push('<div class="notice warn"><b>Varsayılan şifre kullanılıyor.</b> Güvenliğiniz için <a href="#" data-go="guvenlik" style="text-decoration:underline">Şifre Değiştir & Yedek</a> bölümünden kendinize özel bir şifre belirleyin.</div>');
       if (!gh.ready()) warn.push('<div class="notice warn"><b>GitHub bağlantısı yok.</b> Değişiklikleri siteye yayınlamak için <a href="#" data-go="github" style="text-decoration:underline">GitHub Bağlantısı</a> bölümünü doldurun.</div>');
       if (/^90500{7,}/.test(String(data.settings.whatsapp))) warn.push('<div class="notice warn"><b>WhatsApp numarası örnek numara.</b> <a href="#" data-go="iletisim" style="text-decoration:underline">WhatsApp & İletişim</a> bölümünden kendi numaranızı girin.</div>');
       warn.push('<div class="notice info"><b>Kampanya:</b> ' + (camp.active ? (t ? 'Aktif · bitmesine ' + t.d + ' gün ' + t.h + ' saat' : 'Süresi dolmuş, sitede gizli') : 'Kapalı') + '</div>');
@@ -345,11 +346,15 @@
 
     genel(c) {
       const s = data.settings;
+      formPanel(c, 'Görseller', 'Ana sayfadaki büyük görseli (araç) ve logoyu buradan değiştirin. Arka planı şeffaf PNG/WebP önerilir. Yüklediğiniz görseller otomatik küçültülür. Değişiklikten sonra <b>Yayınla</b>\'ya basın.', [
+        { k: 'heroImage', label: 'Ana sayfa büyük görseli', type: 'image' },
+        { k: 'logo', label: 'Logo (boş bırakılırsa standart logo kullanılır)', type: 'image' }
+      ], s);
       formPanel(c, 'Marka', null, [
         { k: 'siteName', label: 'Site adı' },
         { k: 'slogan', label: 'Alt slogan (footer)' }
       ], s);
-      formPanel(c, 'Ana sayfa giriş (Hero)', 'Başlıkta <b>*yıldız*</b> içine aldığınız kelime altın renkte görünür. Örn: Aracınız *afilli*, siz rahat.', [
+      formPanel(c, 'Ana sayfa giriş (Hero)', 'Başlıkta <b>*yıldız*</b> içine aldığınız kelime mavi renkte görünür. Örn: Aracınız *afilli*, siz rahat.', [
         { k: 'heroBadge', label: 'Üst etiket' },
         { k: 'heroTitle', label: 'Büyük başlık', full: true },
         { k: 'heroText', label: 'Açıklama', type: 'textarea', full: true }
@@ -519,13 +524,15 @@
 
     guvenlik(c) {
       const p = document.createElement('div'); p.className = 'panel';
-      p.innerHTML = '<h3>Yönetici şifresini değiştir</h3><p class="hint">En az 10 karakter; harf, rakam ve sembol karışık güçlü bir şifre seçin. Değişiklik <b>Yayınla</b> sonrası geçerli olur.</p>' +
-        '<div class="fgrid">' + fieldHTML({ k: 'p1', label: 'Yeni şifre', type: 'password' }, '') + fieldHTML({ k: 'p2', label: 'Yeni şifre (tekrar)', type: 'password' }, '') + '</div>' +
+      p.innerHTML = '<h3>Yönetici şifresini değiştir</h3><p class="hint">En az 8 karakter, harf ve rakam karışık bir şifre seçin. Yeni şifre <b>Yayınla</b>\'ya bastıktan sonra geçerli olur.</p>' +
+        '<div class="fgrid">' + fieldHTML({ k: 'p0', label: 'Mevcut şifre', type: 'password', full: true }, '') + fieldHTML({ k: 'p1', label: 'Yeni şifre', type: 'password' }, '') + fieldHTML({ k: 'p2', label: 'Yeni şifre (tekrar)', type: 'password' }, '') + '</div>' +
         '<div class="btn-row"><button class="btn btn-dark btn-sm" data-pw>Şifreyi değiştir</button></div>';
       c.appendChild(p);
       p.querySelector('[data-pw]').onclick = async () => {
         const a = p.querySelector('[data-k="p1"]').value, b = p.querySelector('[data-k="p2"]').value;
-        if (a.length < 10) return toast('Şifre en az 10 karakter olmalı');
+        const cur = p.querySelector('[data-k="p0"]').value;
+        if (await sha256(cur) !== data.settings.adminHash) return toast('Mevcut şifre hatalı');
+        if (a.length < 8) return toast('Şifre en az 8 karakter olmalı');
         if (a !== b) return toast('Şifreler eşleşmiyor');
         data.settings.adminHash = await sha256(a);
         sessionStorage.setItem(LS.session, data.settings.adminHash);

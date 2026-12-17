@@ -446,3 +446,19 @@ p { margin: 0 0 1em; }
 .seo-block h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
 .seo-block p { color: var(--muted); }
 .seo-block a { color: #0a7cc4; font-weight: 700; }
+
+/* Ana sayfa araç görseli */
+.hero-car { position: absolute; left: -6%; right: -6%; top: 50%; transform: translateY(-50%); animation: carIn 1.2s cubic-bezier(.2, .8, .2, 1) both, carFloat 6s ease-in-out 1.2s infinite; z-index: 1; }
+.hero-car img { width: 100%; height: auto; display: block; filter: drop-shadow(0 30px 30px rgba(0, 0, 0, .6)) drop-shadow(0 0 30px rgba(30, 155, 255, .25)); }
+.car-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .55) 50%, transparent 58%); background-size: 300% 100%; animation: carShine 4.5s ease-in-out infinite;
+  -webkit-mask-image: var(--car-mask); mask-image: var(--car-mask); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; mix-blend-mode: screen; }
+.car-floor { position: absolute; left: 8%; right: 8%; bottom: 14%; height: 16%; border-radius: 50%; background: radial-gradient(ellipse, rgba(30, 155, 255, .35), transparent 70%); filter: blur(8px); animation: floorPulse 6s ease-in-out infinite; }
+@keyframes carIn { from { opacity: 0; transform: translate(12%, -50%) scale(.96); } to { opacity: 1; transform: translate(0, -50%); } }
+@keyframes carFloat { 0%, 100% { transform: translateY(-50%); } 50% { transform: translateY(-54%); } }
+@keyframes carShine { 0% { background-position: 120% 0; } 60%, 100% { background-position: -40% 0; } }
+@keyframes floorPulse { 50% { opacity: .55; transform: scaleX(.92); } }
+.hero-visual .bubble, .hero-visual .float-card { z-index: 2; }
+@media (max-width: 900px) {
+  .hero-visual { aspect-ratio: 1.35 / 1; max-width: 560px; }
+  .hero-car { left: 0; right: 0; }
+}

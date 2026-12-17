@@ -12,6 +12,13 @@
     document.getElementById('heroTitle').innerHTML = esc(s.heroTitle).replace(/\*(.+?)\*/g, '<span class="accent">$1</span>');
   }
 
+  // Ana sayfa görseli (yönetim panelinden değiştirilebilir)
+  {
+    const src = s.heroImage || 'assets/img/hero-car.webp';
+    const img = document.getElementById('heroImg');
+    if (img) { img.src = src; document.getElementById('heroCar').style.setProperty('--car-mask', 'url("' + src.replace(/"/g, '') + '")'); }
+  }
+
   // Özellikler
   document.getElementById('features').innerHTML = (data.features || []).map(f =>
     '<div class="feature"><span class="fi">' + icon(f.icon) + '</span><div><h3>' + esc(f.title) + '</h3><p>' + esc(f.text) + '</p></div></div>').join('');

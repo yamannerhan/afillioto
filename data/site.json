@@ -19,7 +19,9 @@
     "announcement": "Kış kampanyası başladı! Detaylı iç-dış bakımda %20 indirim.",
     "announcementActive": true,
     "shipping": "Mağazadan teslim veya Türkiye'nin her yerine kargo",
-    "adminHash": "a44d98c0a3a4d07013e6cc7b59dc8925cfb4b487edc80873f7a71640487e568c"
+    "adminHash": "a8d773b5865cc76b46226a63b78ee894f6c83bf1905684b1badb6a4f363a386c",
+    "heroImage": "assets/img/hero-car.webp",
+    "logo": ""
   },
   "campaign": {
     "active": true,

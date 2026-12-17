@@ -65,7 +65,8 @@ GoDaddy → **Alan Adlarım** → `afillioto.online` → **DNS** → **DNS Kayı
 Adres: **https://afillioto.online/afl-yonetim.html**
 (Bu adresi kimseyle paylaşmayın. Sitede hiçbir yerde linki yoktur.)
 
-- İlk şifre: **`afilli2026`** → giriş yapınca **Şifre & Yedek** bölümünden **hemen değiştirin**.
+- Adres: **afillioto.online/admin**
+- Şifre: **`yamann01`** → panelde **Şifre Değiştir & Yedek** bölümünden istediğiniz zaman değiştirebilirsiniz.
 
 ### Panelin GitHub'a kayıt yapabilmesi için anahtar (token)
 
@@ -113,4 +114,4 @@ Yerel aramalarda ve Haritalar'da görünmek için <https://business.google.com> 
 - **Site açılmıyor / "Site not found":** DNS henüz yayılmamış olabilir. Ayrıca Pages ayarında Custom domain alanının dolu olduğunu kontrol edin.
 - **Panelde "Token bu depoya yazma iznine sahip değil":** Token'da depo seçili mi ve **Contents: Read and write** izni verilmiş mi, kontrol edin.
 - **Yayınladım ama sitede eskisi görünüyor:** 1-2 dakika bekleyip sayfayı yenileyin. Telefonda gerekirse sekmeyi kapatıp yeniden açın.
-- **Şifreyi unuttum:** GitHub'da `data/site.json` dosyasını açın → kalem simgesi → `adminHash` satırının değerini şununla değiştirin: `a44d98c0a3a4d07013e6cc7b59dc8925cfb4b487edc80873f7a71640487e568c` → Commit. Şifre yeniden `afilli2026` olur. Girişten sonra hemen değiştirin.
+- **Şifreyi unuttum:** GitHub'da `data/site.json` dosyasını açın → kalem simgesi → `adminHash` satırının değerini şununla değiştirin: `a8d773b5865cc76b46226a63b78ee894f6c83bf1905684b1badb6a4f363a386c` → Commit. Şifre yeniden `yamann01` olur. Girişten sonra hemen değiştirin.

@@ -129,6 +129,7 @@
       soc.innerHTML = ['instagram', 'facebook', 'tiktok', 'youtube'].filter(k => s[k]).map(k =>
         '<a href="' + esc(s[k]) + '" target="_blank" rel="noopener" aria-label="' + k + '">' + icon(k) + '</a>').join('');
     }
+    if (s.logo) document.querySelectorAll('.logo-img').forEach(img => { img.src = s.logo; });
     const y = document.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
     updateCartBadges();
   }
