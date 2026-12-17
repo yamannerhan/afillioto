@@ -94,7 +94,7 @@
       '<h2 id="mTitle">' + esc(p.name) + '</h2>' +
       '<div class="price-row" style="padding:0"><span class="price-now" style="font-size:1.6rem">' + money(p.price) + '</span>' +
       (disc ? '<span class="price-old">' + money(p.oldPrice) + '</span><span class="tag tag-sale">%' + disc + ' İndirim</span>' : '') + '</div>' +
-      (timeLeft(p.dealEnd) ? '<div class="stock" style="color:#b07d17">' + icon('clock') + 'Fırsat bitimine: <span data-deal="' + esc(p.dealEnd) + '"><span>' + shortLeft(p.dealEnd) + '</span></span></div>' : '') +
+      (timeLeft(p.dealEnd) ? '<div class="stock" style="color:#0a7cc4">' + icon('clock') + 'Fırsat bitimine: <span data-deal="' + esc(p.dealEnd) + '"><span>' + shortLeft(p.dealEnd) + '</span></span></div>' : '') +
       '<span class="stock' + (out ? ' out' : '') + '">' + icon(out ? 'close' : 'check') + (out ? 'Stokta yok' : 'Stokta var') + '</span>' +
       '<p class="desc">' + esc(p.description) + '</p>' +
       '<div class="modal-actions">' +
