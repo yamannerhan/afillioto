@@ -7,10 +7,15 @@
   var OWNER = 'yamannerhan', REPO = 'afillioto';
   var PW = 'afl_pw', PENDING = 'afl_pw_new';
   var GH = 'https://api.github.com/repos/' + OWNER + '/' + REPO;
+  var PLACEHOLDER = 'sunucuda-saklaniyor';
+  // Kullanıcı panelde kendi GitHub anahtarını girdiyse köprü devre dışı kalır, kayıt doğrudan GitHub'a yapılır
+  function ownToken() {
+    try { var c = JSON.parse(localStorage.getItem('afl_github') || '{}'); return !!(c.token && c.token !== PLACEHOLDER); } catch (e) { return false; }
+  }
 
   try {
     // Bağlantı bilgisi her cihazda hazır olsun (gerçek anahtar sunucuda durur)
-    localStorage.setItem('afl_github', JSON.stringify({ owner: OWNER, repo: REPO, branch: 'main', token: 'sunucuda-saklaniyor' }));
+    if (!ownToken()) localStorage.setItem('afl_github', JSON.stringify({ owner: OWNER, repo: REPO, branch: 'main', token: PLACEHOLDER }));
     // Şifresi bilinmeyen eski oturum varsa yeniden giriş istensin
     if (sessionStorage.getItem('afl_admin') && !sessionStorage.getItem(PW)) sessionStorage.removeItem('afl_admin');
   } catch (e) {}
@@ -52,7 +57,7 @@
   var realFetch = window.fetch.bind(window);
   window.fetch = async function (input, init) {
     var url = typeof input === 'string' ? input : (input && input.url) || '';
-    if (url.indexOf(GH) !== 0) return realFetch(input, init);
+    if (url.indexOf(GH) !== 0 || ownToken()) return realFetch(input, init);
     init = init || {};
     var method = (init.method || 'GET').toUpperCase();
     var rest = url.slice(GH.length).split('?')[0];
@@ -80,8 +85,5 @@
     return jsonRes({ message: 'Desteklenmiyor' }, 400);
   };
 
-  // "GitHub Bağlantısı" menüsünü gizle: artık gerek yok
-  var st = document.createElement('style');
-  st.textContent = '#sideNav [data-go="github"]{display:none!important}';
-  document.head.appendChild(st);
+  // Not: "GitHub Bağlantısı" menüsü yedek yol olarak görünür kalır (sunucu çalışmazsa kendi anahtarınızla kayıt)
 })();

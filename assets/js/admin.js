@@ -37,7 +37,7 @@
       const c = gh.cfg();
       const r = await fetch(gh.url('/contents/' + path + '?ref=' + encodeURIComponent(c.branch || 'main') + '&t=' + Date.now()), { headers: gh.headers(), cache: 'no-store' });
       if (r.status === 404) return null;
-      if (!r.ok) throw new Error('GitHub okuma hatası (' + r.status + ')');
+      if (!r.ok) { let m = ''; try { m = (await r.clone().json()).message || ''; } catch (e) {} throw new Error('Okuma hatası (' + r.status + ')' + (m ? ': ' + m : '')); }
       return r.json();
     },
     async putFile(path, base64, message) {
@@ -138,7 +138,9 @@
       toast('Yayınlandı! Değişiklikler 1-2 dakika içinde sitede.');
     } catch (e) {
       setStatus('Yayınlanamadı: ' + e.message, 'dirty');
-      toast('Hata: ' + e.message);
+      const viaBridge = gh.cfg().token === 'sunucuda-saklaniyor';
+      toast(viaBridge ? 'Kayıt sunucusu yanıt vermedi. Değişiklikleriniz bu cihazda saklandı. GitHub Bağlantısı bölümünden kendi anahtarınızı girerek yayınlayabilirsiniz.' : 'Hata: ' + e.message);
+      if (viaBridge) setTimeout(() => go('github'), 1200);
     } finally { btn.disabled = false; btn.textContent = 'Yayınla'; }
   }
 
@@ -502,12 +504,13 @@
     github(c) {
       const cfg = gh.cfg();
       const p = document.createElement('div'); p.className = 'panel';
-      p.innerHTML = '<h3>GitHub bağlantısı</h3><p class="hint">Bu bilgiler <b>yalnızca bu cihazın tarayıcısında</b> saklanır, sitede yayınlanmaz. Her yeni cihazda bir kez girmeniz gerekir.</p>' +
+      const bridge = cfg.token === 'sunucuda-saklaniyor';
+      p.innerHTML = '<h3>GitHub bağlantısı</h3>' + (bridge ? '<div class="notice warn" style="margin:.5rem 0 1rem">Panel şu an kayıtları <b>xenahub.online</b> sunucusu üzerinden yapıyor. O sunucu hata verirse kendi GitHub anahtarınızı aşağıya girin; kayıtlar doğrudan GitHub\'a yapılır.</div>' : '<div class="notice ok" style="margin:.5rem 0 1rem">Kayıtlar kendi anahtarınızla doğrudan GitHub\'a yapılıyor.</div>') + '<p class="hint">Bu bilgiler <b>yalnızca bu cihazın tarayıcısında</b> saklanır, sitede yayınlanmaz. Her yeni cihazda bir kez girmeniz gerekir.</p>' +
         '<div class="fgrid">' +
         fieldHTML({ k: 'owner', label: 'GitHub kullanıcı adı', ph: 'kullaniciadi' }, cfg.owner) +
         fieldHTML({ k: 'repo', label: 'Depo (repository) adı', ph: 'afillioto' }, cfg.repo) +
         fieldHTML({ k: 'branch', label: 'Dal (branch)', ph: 'main' }, cfg.branch || 'main') +
-        fieldHTML({ k: 'token', label: 'Erişim anahtarı (token)', type: 'password', ph: 'github_pat_…', help: 'GitHub → Settings → Developer settings → Fine-grained tokens → yalnızca bu depo → Contents: <b>Read and write</b>' }, cfg.token) +
+        fieldHTML({ k: 'token', label: 'Erişim anahtarı (token)', type: 'password', ph: 'github_pat_…', help: 'GitHub → Settings → Developer settings → Fine-grained tokens → yalnızca bu depo → Contents: <b>Read and write</b>' }, cfg.token === 'sunucuda-saklaniyor' ? '' : cfg.token) +
         '</div><div class="btn-row"><button class="btn btn-dark btn-sm" data-save>Kaydet & test et</button><button class="btn btn-line btn-sm" data-forget>Bu cihazdan sil</button></div><div data-result style="margin-top:1rem"></div>';
       c.appendChild(p);
       const val = k => p.querySelector('[data-k="' + k + '"]').value.trim();
