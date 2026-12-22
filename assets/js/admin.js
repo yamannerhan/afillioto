@@ -74,7 +74,28 @@
     return new TextDecoder().decode(bytes);
   }
 
+  /* ---------------- Kayıt sunucusu (anahtarsız) ---------------- */
+  const API = window.AFL.API;
+  const PWKEY = 'afl_pw', PWNEW = 'afl_pw_new';
+  const srv = {
+    on: () => !!API,
+    headers(extra) { return Object.assign({ 'X-Afl-Pass': sessionStorage.getItem(PWKEY) || '' }, extra || {}); },
+    async req(path, init) {
+      let r;
+      try { r = await fetch(API + path, Object.assign({ cache: 'no-store' }, init)); }
+      catch (e) { throw new Error('Kayıt sunucusuna ulaşılamadı. İnternet bağlantınızı kontrol edin.'); }
+      let j = {}; try { j = await r.json(); } catch (e) {}
+      if (!r.ok) { if (r.status === 401) { sessionStorage.removeItem(LS.session); } throw new Error(j.error || ('Sunucu hatası ' + r.status)); }
+      return j;
+    },
+    async load() { const r = await fetch(API + '/data', { cache: 'no-store' }); if (!r.ok) throw new Error('Sunucu hatası ' + r.status); return r.json(); },
+    save(d) { return srv.req('/data', { method: 'PUT', headers: srv.headers({ 'Content-Type': 'application/json' }), body: JSON.stringify(d) }); },
+    img(name, b64, type) { return srv.req('/img?name=' + encodeURIComponent(name), { method: 'PUT', headers: srv.headers({ 'Content-Type': 'application/json' }), body: JSON.stringify({ content: b64, type }) }); }
+  };
+  const canPublish = () => srv.on() || gh.ready();
+
   async function loadRemote() {
+    if (srv.on()) { try { return await srv.load(); } catch (e) { console.warn(e); toast('Kayıt sunucusundan okunamadı, sitedeki veri kullanılıyor'); } }
     if (gh.ready()) {
       try {
         const f = await gh.getFile('data/site.json');
@@ -101,11 +122,11 @@
   async function init() {
     try { data = await loadRemote(); } catch (e) { $('#loginErr').textContent = 'Veri yüklenemedi.'; $('#loginErr').hidden = false; return; }
     const sess = sessionStorage.getItem(LS.session);
-    if (sess && sess === (data.settings || {}).adminHash) return openApp();
+    if (sess && sess === (data.settings || {}).adminHash && (!srv.on() || sessionStorage.getItem(PWKEY))) return openApp();
     $('#loginForm').addEventListener('submit', async e => {
       e.preventDefault();
       const h = await sha256($('#pw').value);
-      if (h === data.settings.adminHash) { sessionStorage.setItem(LS.session, h); openApp(); }
+      if (h === data.settings.adminHash) { sessionStorage.setItem(LS.session, h); sessionStorage.setItem(PWKEY, $('#pw').value); openApp(); }
       else { $('#loginErr').hidden = false; $('#pw').select(); }
     });
     $('#pw').focus();
@@ -122,13 +143,25 @@
     buildNav(); render(); setStatus();
     $('#publishBtn').onclick = publish;
     $('#previewBtn').onclick = () => ls.set(LS.draft, data);
-    $('#logout').onclick = () => { sessionStorage.removeItem(LS.session); location.reload(); };
+    $('#logout').onclick = () => { sessionStorage.removeItem(LS.session); sessionStorage.removeItem(PWKEY); location.reload(); };
     window.addEventListener('beforeunload', e => { if (ls.get(LS.dirty, false)) { e.preventDefault(); e.returnValue = ''; } });
   }
 
   async function publish() {
-    if (!gh.ready()) { toast('Önce GitHub bağlantısını kurun'); go('github'); return; }
+    if (!canPublish()) { toast('Önce GitHub bağlantısını kurun'); go('github'); return; }
     const btn = $('#publishBtn'); btn.disabled = true; btn.textContent = 'Yayınlanıyor…';
+    if (srv.on()) {
+      setStatus('Kaydediliyor…');
+      try {
+        await srv.save(data);
+        if (sessionStorage.getItem(PWNEW)) { sessionStorage.setItem(PWKEY, sessionStorage.getItem(PWNEW)); sessionStorage.removeItem(PWNEW); }
+        ls.set(LS.dirty, false); ls.set(LS.draft, data);
+        setStatus('Yayınlandı · değişiklikler sitede', 'ok');
+        toast('Yayınlandı! Değişiklikler hemen sitede.');
+      } catch (e) { setStatus('Yayınlanamadı: ' + e.message, 'dirty'); toast('Hata: ' + e.message); }
+      finally { btn.disabled = false; btn.textContent = 'Yayınla'; }
+      return;
+    }
     setStatus('GitHub\'a kaydediliyor…');
     try {
       const res = await gh.putFile('data/site.json', b64utf8(JSON.stringify(data, null, 2) + '\n'), 'Yönetim paneli güncellemesi');
@@ -158,7 +191,7 @@
     { id: 'guvenlik', title: 'Şifre Değiştir & Yedek', icon: 'shield' }
   ];
   function buildNav() {
-    $('#sideNav').innerHTML = PAGES.map(p => '<button data-go="' + p.id + '">' + icon(p.icon) + '<span>' + p.title + '</span></button>').join('');
+    $('#sideNav').innerHTML = PAGES.filter(p => !(srv.on() && p.id === 'github')).map(p => '<button data-go="' + p.id + '">' + icon(p.icon) + '<span>' + p.title + '</span></button>').join('');
     $('#sideNav').onclick = e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); };
   }
   function go(id) { current = id; render(); window.scrollTo(0, 0); }
@@ -220,13 +253,14 @@
       box.querySelector('[data-clearimg]').onclick = () => { inp.value = ''; show(''); if (obj) { obj[inp.dataset.k] = ''; onChange && onChange(); } };
       box.querySelector('[data-upload]').addEventListener('change', async e => {
         const file = e.target.files[0]; if (!file) return;
-        if (!gh.ready()) { toast('Fotoğraf yüklemek için önce GitHub bağlantısını kurun'); return; }
+        if (!canPublish()) { toast('Fotoğraf yüklemek için önce GitHub bağlantısını kurun'); return; }
         prev.innerHTML = 'Yükleniyor…';
         try {
           const { b64, dataUrl } = await compress(file, inp.dataset.k === 'heroImage' ? 1600 : 1200);
           const ext = dataUrl.startsWith('data:image/webp') ? 'webp' : dataUrl.startsWith('data:image/png') ? 'png' : 'jpg';
-          const name = 'assets/img/uploads/' + Date.now().toString(36) + '.' + ext;
-          await gh.putFile(name, b64, 'Görsel yüklendi');
+          let name = 'assets/img/uploads/' + Date.now().toString(36) + '.' + ext;
+          if (srv.on()) name = (await srv.img(Date.now().toString(36) + '.' + ext, b64, 'image/' + (ext === 'jpg' ? 'jpeg' : ext))).url;
+          else await gh.putFile(name, b64, 'Görsel yüklendi');
           inp.value = name; prev.innerHTML = '<img src="' + dataUrl + '" alt="">';
           if (obj) { obj[inp.dataset.k] = name; onChange && onChange(); }
           toast('Görsel yüklendi');
@@ -337,7 +371,7 @@
       const notes = document.createElement('div'); notes.className = 'panel';
       const warn = [];
       if (data.settings.adminHash === DEFAULT_HASH) warn.push('<div class="notice warn"><b>Varsayılan şifre kullanılıyor.</b> Güvenliğiniz için <a href="#" data-go="guvenlik" style="text-decoration:underline">Şifre Değiştir & Yedek</a> bölümünden kendinize özel bir şifre belirleyin.</div>');
-      if (!gh.ready()) warn.push('<div class="notice warn"><b>GitHub bağlantısı yok.</b> Değişiklikleri siteye yayınlamak için <a href="#" data-go="github" style="text-decoration:underline">GitHub Bağlantısı</a> bölümünü doldurun.</div>');
+      if (!canPublish()) warn.push('<div class="notice warn"><b>GitHub bağlantısı yok.</b> Değişiklikleri siteye yayınlamak için <a href="#" data-go="github" style="text-decoration:underline">GitHub Bağlantısı</a> bölümünü doldurun.</div>');
       if (/^90500{7,}/.test(String(data.settings.whatsapp))) warn.push('<div class="notice warn"><b>WhatsApp numarası örnek numara.</b> <a href="#" data-go="iletisim" style="text-decoration:underline">WhatsApp & İletişim</a> bölümünden kendi numaranızı girin.</div>');
       warn.push('<div class="notice info"><b>Kampanya:</b> ' + (camp.active ? (t ? 'Aktif · bitmesine ' + t.d + ' gün ' + t.h + ' saat' : 'Süresi dolmuş, sitede gizli') : 'Kapalı') + '</div>');
       warn.push('<div class="notice info"><b>Nasıl çalışır?</b> Yaptığınız her değişiklik önce bu cihazda taslak olarak saklanır. <b>Önizle</b> ile kontrol edin, hazır olunca sağ üstteki <b>Yayınla</b> butonuna basın. Site 1-2 dakika içinde güncellenir.</div>');
@@ -543,6 +577,7 @@
         if (a !== b) return toast('Şifreler eşleşmiyor');
         data.settings.adminHash = await sha256(a);
         sessionStorage.setItem(LS.session, data.settings.adminHash);
+        sessionStorage.setItem(PWNEW, a);
         markDirty(); toast('Şifre değişti — kalıcı olması için Yayınla\'ya basın');
         p.querySelectorAll('input').forEach(i => i.value = '');
       };

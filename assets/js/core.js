@@ -58,6 +58,10 @@
     return 'https://wa.me/' + waNumber(number) + (text ? '?text=' + encodeURIComponent(text) : '');
   }
 
+  /* Panel kayıt sunucusu (Cloudflare Worker). Adres girildiğinde site içeriği oradan okunur,
+     panel de GitHub anahtarı istemeden yalnızca şifreyle kaydeder. Boşsa data/site.json kullanılır. */
+  const API = '';
+
   async function loadData() {
     // Yönetim panelinden "önizleme" açıldıysa taslağı göster
     try {
@@ -66,6 +70,14 @@
         if (d) return JSON.parse(d);
       }
     } catch (e) { /* yoksay */ }
+    if (API) {
+      try {
+        const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 3500);
+        const r = await fetch(API + '/data', { cache: 'no-store', signal: ctrl.signal });
+        clearTimeout(tm);
+        if (r.ok) return await r.json();
+      } catch (e) { /* sunucu yanıt vermezse yedek dosya */ }
+    }
     const res = await fetch('data/site.json?v=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('Veri yüklenemedi');
     return res.json();
@@ -206,6 +218,6 @@
   }
   setInterval(tickDeals, 1000);
 
-  window.AFL = { icon, esc, money, waLink, waNumber, loadData, timeLeft, shortLeft, cart, toast, applyCommon, initHeader, reveal, productVisual, productCard, discount, ICONS };
+  window.AFL = { API, icon, esc, money, waLink, waNumber, loadData, timeLeft, shortLeft, cart, toast, applyCommon, initHeader, reveal, productVisual, productCard, discount, ICONS };
   document.addEventListener('DOMContentLoaded', initHeader);
 })();
