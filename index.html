@@ -5,28 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AFİLLİOTO | Mamak Ankara Oto Yıkama, Oto Kuaför ve Lastik Değişimi</title>
   <meta name="description" content="AFİLLİOTO Ankara Mamak Şahintepe'de detaylı oto yıkama, oto kuaför, seramik kaplama, pasta cila ve lastik değişimi. Araç parfümü ve oto aksesuarlarını Türkiye'nin her yerine gönderiyoruz. ☎ 0545 960 69 22">
-  <meta name="keywords" content="ankara oto yıkama, mamak oto yıkama, şahintepe oto yıkama, ankara oto kuaför, mamak lastik değişimi, ankara lastikçi, oto yıkama, oto kuaför, detaylı yıkama, seramik kaplama, pasta cila, lastik değişimi, araç parfümü, oto aksesuar, AFİLLİOTO">
+  <meta name="keywords" content="ankara oto yıkama, mamak oto yıkama, şahintepe oto yıkama, ankara oto kuaför, mamak lastik değişimi, ankara lastikçi, seramik kaplama ankara, pasta cila ankara, oto yıkama, oto kuaför, AFİLLİOTO">
   <link rel="canonical" href="https://afillioto.online/">
-  <meta name="theme-color" content="#0a0f1c">
+  <meta name="theme-color" content="#03060c">
   <meta name="robots" content="index, follow">
   <meta name="geo.region" content="TR-06">
   <meta name="geo.placename" content="Mamak, Ankara">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AFİLLİOTO">
   <meta property="og:title" content="AFİLLİOTO | Mamak Ankara Oto Yıkama ve Lastik Değişimi">
-  <meta property="og:description" content="Oto yıkama, oto kuaför, lastik değişimi ve oto aksesuar mağazası tek adreste.">
+  <meta property="og:description" content="Oto yıkama, oto kuaför, seramik kaplama, lastik değişimi ve oto aksesuar mağazası. Ankara Mamak.">
   <meta property="og:url" content="https://afillioto.online/">
   <meta property="og:image" content="https://afillioto.online/assets/img/og-image.png">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="modulepreload" href="assets/vendor/three/three.module.js">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261217c">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;0,800;1,700;1,800;1,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222a">
+  <link rel="stylesheet" href="assets/css/cyber.css?v=20261222a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -56,31 +58,44 @@
   }
   </script>
 </head>
-<body>
+<body class="cyber home">
+  <!-- Yükleme ekranı -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-in">
+      <img src="assets/img/logo-256.png" alt="" width="128" height="128">
+      <div class="loader-bar"><span id="loaderBar"></span></div>
+      <p>3D garaj hazırlanıyor <b id="loaderPct">0%</b></p>
+    </div>
+  </div>
+
+  <!-- 3D sahne -->
+  <canvas id="scene" class="scene-canvas" aria-label="AFİLLİOTO 3D garaj. Aracı döndürmek için sürükleyin."></canvas>
+  <img class="scene-fallback" src="assets/img/hero-car.webp" alt="AFİLLİOTO oto yıkama sonrası parlayan araç" width="1400" height="710">
+  <div class="scene-vignette" aria-hidden="true"></div>
+
   <div class="announce" data-announcement hidden><span></span></div>
 
-  <header class="site-header">
+  <header class="site-header cy-header">
     <div class="container header-inner">
-      <a href="./" class="logo" aria-label="AFİLLİOTO ana sayfa">
+      <a href="./" class="logo magnetic" aria-label="AFİLLİOTO ana sayfa">
         <img class="logo-img" src="assets/img/logo-128.png" alt="AFİLLİOTO logo" width="44" height="44">
         <span>AFİLLİ<b>OTO</b></span>
       </a>
-      <nav class="main-nav" aria-label="Ana menü">
-        <a href="#hizmetler">Hizmetler</a>
-        <a href="#kampanya">Kampanya</a>
-        <a href="magaza.html">Mağaza</a>
-        <a href="#randevu">Randevu</a>
-        <a href="#sss">SSS</a>
-        <a href="#konum">Konum</a>
-        <a href="#iletisim">İletişim</a>
+      <nav class="main-nav cy-nav" aria-label="Ana menü">
+        <a href="#hero"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Ana Sayfa</a>
+        <a href="#hizmetler"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Hizmetler</a>
+        <a href="#kampanya"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Kampanyalar</a>
+        <a href="#magaza"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11l2-8H6.2"/></svg>Mağaza</a>
+        <a href="#randevu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Randevu</a>
+        <a href="#iletisim"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>İletişim</a>
         <a class="btn btn-wa nav-only-mobile" data-wa href="#">WhatsApp ile Yaz</a>
       </nav>
       <div class="header-actions">
-        <a href="magaza.html#sepet" class="icon-btn" aria-label="Sepet">
+        <a href="magaza.html#sepet" class="icon-btn magnetic" aria-label="Sepet">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11l2-8H6.2"/></svg>
           <span class="badge-count" data-cart-count hidden>0</span>
         </a>
-        <a class="btn btn-gold btn-sm header-cta" href="#randevu">Randevu Al</a>
+        <a class="btn btn-neon btn-sm header-cta magnetic" href="#randevu">Randevu Al</a>
         <button class="icon-btn nav-toggle" aria-label="Menüyü aç" aria-expanded="false">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -88,127 +103,174 @@
     </div>
   </header>
 
-  <main>
-    <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow"><span class="dot"></span><span data-set="heroBadge">Premium Oto Bakım Merkezi</span></span>
-          <h1 id="heroTitle">Aracınız <span class="accent">afilli</span>, siz rahat.</h1>
-          <p class="lead" data-set="heroText">Detaylı yıkamadan seramik kaplamaya, lastik değişiminden araç parfümüne kadar aracınızla ilgili her şey tek adreste.</p>
+  <!-- Sol: sosyal medya, sağ: hızlı geçiş -->
+  <aside class="rail rail-left" aria-label="Sosyal medya">
+    <div data-social></div>
+    <a data-wa href="#" class="rail-wa" aria-label="WhatsApp"><svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg></a>
+    <a href="#hakkimizda" class="rail-down" aria-label="Aşağı kaydır"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
+  </aside>
+  <nav class="rail rail-right" aria-label="Hızlı geçiş">
+    <a href="#yikama" data-cursor="Yıkama" aria-label="Oto yıkama"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2-6a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 9l2 6v3h-2.5M5.5 18H3v-3"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></svg></a>
+    <a href="#pasta-cila" data-cursor="Cila" aria-label="Pasta cila"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8h6v13H8z"/><path d="M9 8V5h4v3"/><path d="M13 5h2M17 4l2-1M17 6h2.5M17 8l2 1"/></svg></a>
+    <a href="#lastik" data-cursor="Lastik" aria-label="Lastik değişimi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg></a>
+    <a href="#seramik" data-cursor="Seramik" aria-label="Seramik kaplama"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></a>
+  </nav>
+
+  <main class="cy-main">
+    <!-- 1. 3D ANA EKRAN -->
+    <section class="cy-sec cy-hero" id="hero" data-shot="hero">
+      <div class="container hero-wrap">
+        <div class="hero-copy fx-left">
+          <span class="loc-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mamak / Ankara</span>
+          <h1 id="heroTitle" class="cy-title">Aracınız <span class="accent">Afilli</span> Bakımda!</h1>
+          <p class="lead" data-set="heroText">Detaylı yıkama, seramik kaplama, oto bakım ve tüm oto kuaför hizmetlerinde premium kalite.</p>
           <div class="hero-cta">
-            <a class="btn btn-gold" href="#randevu">Hemen Randevu Al
+            <a class="btn btn-neon magnetic" href="#randevu" data-cursor="Randevu">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+              Randevu Al
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-ghost" href="magaza.html">Mağazayı Keşfet</a>
-          </div>
-          <div class="hero-meta">
-            <div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-set="hours">Her gün 08:00 – 20:00</span></div>
-            <div><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Profesyonel ürünler</div>
+            <a class="btn btn-glass magnetic" data-wa href="#" data-cursor="Yaz">
+              <svg class="ic" viewBox="0 0 24 24" style="color:#25d366"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+              WhatsApp ile İletişim</a>
           </div>
         </div>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="halo"></div><div class="ring"></div><div class="ring r2"></div>
-          <div class="hero-car" id="heroCar">
-            <img id="heroImg" src="assets/img/hero-car.webp" alt="AFİLLİOTO oto yıkama sonrası pırıl pırıl parlayan siyah araç" width="1400" height="700" fetchpriority="high">
-            <span class="car-shine" aria-hidden="true"></span>
-          </div>
-          <div class="car-floor"></div>
-          <span class="bubble" style="width:22px;height:22px;left:22%;bottom:30%;animation-duration:6s"></span>
-          <span class="bubble" style="width:14px;height:14px;left:40%;bottom:34%;animation-duration:5s;animation-delay:1.2s"></span>
-          <span class="bubble" style="width:28px;height:28px;left:62%;bottom:28%;animation-duration:7s;animation-delay:.6s"></span>
-          <span class="bubble" style="width:12px;height:12px;left:78%;bottom:36%;animation-duration:5.5s;animation-delay:2s"></span>
-          <span class="bubble" style="width:18px;height:18px;left:52%;bottom:32%;animation-duration:6.5s;animation-delay:3s"></span>
-          <div class="float-card fc1"><span class="fi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><b>Seramik Kaplama</b><small>Uzun süreli parlaklık</small></div></div>
-          <div class="float-card fc2"><span class="fi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></span><div><b>Lastik & Balans</b><small>Lastik oteli hizmeti</small></div></div>
+        <div class="spin-ctrl fx-up" aria-label="Aracı döndür">
+          <button class="spin-btn magnetic" data-rot="-1" aria-label="Sola döndür"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <span class="spin-badge"><b>360°</b><small>sürükle &amp; döndür</small></span>
+          <button class="spin-btn magnetic" data-rot="1" aria-label="Sağa döndür"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+
+        <div class="hero-cards fx-up" id="hizmetler">
+          <a class="h-card magnetic" data-magnetic="0.12" href="#yikama"><span class="h-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15l2-6a2 2 0 0 1 1.9-1.4h10.2A2 2 0 0 1 19 9l2 6v3h-2.5M5.5 18H3v-3"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/><path d="M8 4l1 2M12 3v2M16 4l-1 2"/></svg></span><b>Detaylı Yıkama</b></a>
+          <a class="h-card magnetic" data-magnetic="0.12" href="#pasta-cila"><span class="h-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><circle cx="12" cy="15" r="2"/><path d="M12 9V3M9 3h6"/></svg></span><b>Pasta &amp; Cila</b></a>
+          <a class="h-card magnetic" data-magnetic="0.12" href="#seramik"><span class="h-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>Seramik Kaplama</b></a>
+          <a class="h-card magnetic" data-magnetic="0.12" href="#lastik"><span class="h-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg></span><b>Lastik &amp; Balans</b></a>
+          <a class="h-card magnetic" data-magnetic="0.12" href="#yikama"><span class="h-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h6a2 2 0 0 1 2 2v8H7z"/><path d="M5 13h12a2 2 0 0 1 2 2v2H5z"/><path d="M7 17v4M17 17v4"/></svg></span><b>Oto Kuaför</b></a>
+          <a class="h-card magnetic" data-magnetic="0.12" href="#magaza"><span class="h-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11l2-8H6.2"/></svg></span><b>Bakım Ürünleri</b></a>
         </div>
       </div>
     </section>
 
-    <!-- ÖZELLİKLER -->
-    <section class="features">
-      <div class="container"><div class="features-grid" id="features"></div></div>
-    </section>
-
-    <!-- HİZMETLER -->
-    <section class="section" id="hizmetler">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="kicker">Hizmetlerimiz</span>
-          <h2>Sadece yıkama değil, tam bakım</h2>
-          <p>Oto kuaförden lastik değişimine kadar aracınızın ihtiyacı olan her şey, uzman ellerde.</p>
-        </div>
-        <div class="services-grid" id="services"></div>
+    <!-- 2. HAKKIMIZDA -->
+    <section class="cy-sec" id="hakkimizda" data-shot="about">
+      <div class="container cy-row right">
+        <article class="cy-panel fx-right">
+          <span class="cy-kicker">Hakkımızda</span>
+          <h2 class="cy-h2" data-set="aboutTitle">Mamak'ın afilli oto bakım garajı</h2>
+          <p class="cy-p" data-set="aboutText">AFİLLİOTO; Ankara Mamak Şahintepe'de oto yıkama, oto kuaför, seramik kaplama, pasta cila ve lastik hizmetlerini tek çatı altında sunar. Her aracı kendi aracımız gibi, profesyonel ürünler ve titiz bir işçilikle teslim ediyoruz.</p>
+          <div class="cy-feats" id="features"></div>
+        </article>
       </div>
     </section>
 
-    <!-- KAMPANYA -->
-    <section class="section soft" id="kampanya" hidden>
+    <!-- 3. OTO YIKAMA -->
+    <section class="cy-sec" id="yikama" data-shot="wash">
+      <div class="container cy-row left">
+        <article class="cy-panel fx-left" data-accent="cyan">
+          <span class="cy-kicker">01 · Oto Yıkama</span>
+          <h2 class="cy-h2">Köpükten parlaklığa <span class="accent">detaylı yıkama</span></h2>
+          <p class="cy-p">pH dengeli köpük, jant ve davlumbaz temizliği, iç süpürme, torpido ve cam bakımı. Koltuk temizliği, motor temizliği ve ozonla koku giderme de burada.</p>
+          <div class="svc-list" data-services="s1,s2,s6,s7"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. PASTA CİLA -->
+    <section class="cy-sec" id="pasta-cila" data-shot="polish">
+      <div class="container cy-row right">
+        <article class="cy-panel fx-right" data-accent="ice">
+          <span class="cy-kicker">02 · Pasta &amp; Cila</span>
+          <h2 class="cy-h2">Çizikler gider, <span class="accent">ayna gibi</span> parlar</h2>
+          <p class="cy-p">Boya kalınlığı ölçümüyle başlayan çok aşamalı makine pasta, hare ve çizik giderme, derin parlaklık veren koruyucu cila.</p>
+          <ul class="cy-bullets"><li>Boya kalınlık ölçümü</li><li>Çok aşamalı makine pasta</li><li>Hare ve swirl giderme</li><li>Koruyucu cila katmanı</li></ul>
+          <div class="svc-list" data-services="s4"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. SERAMİK KAPLAMA -->
+    <section class="cy-sec" id="seramik" data-shot="ceramic">
+      <div class="container cy-row left">
+        <article class="cy-panel fx-scale" data-accent="cyan">
+          <span class="cy-kicker">03 · Seramik Kaplama</span>
+          <h2 class="cy-h2">Aracınıza <span class="accent">görünmez kalkan</span></h2>
+          <p class="cy-p">Nano seramik katman boyayı UV'ye, kuş pisliğine ve kimyasallara karşı korur. Su ve kir tutmaz, yıkaması kolaylaşır. Şeffaf PPF ve cam filmi uygulamaları da yapıyoruz.</p>
+          <ul class="cy-bullets"><li>Hidrofobik yüzey</li><li>UV ve kimyasal koruma</li><li>Uzun süreli derin parlaklık</li><li>PPF ve cam filmi seçenekleri</li></ul>
+          <div class="svc-list" data-services="s3,s8"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. LASTİK -->
+    <section class="cy-sec" id="lastik" data-shot="tire">
+      <div class="container cy-row right">
+        <article class="cy-panel fx-right" data-accent="blue">
+          <span class="cy-kicker">04 · Lastik Değişimi &amp; Balans</span>
+          <h2 class="cy-h2">Mevsim değişti, <span class="accent">lastik hazır</span></h2>
+          <p class="cy-p">Yaz ve kış lastiği değişimi, hassas balans ayarı, jant temizliği ve lastiklerinizi temiz koşullarda saklayan lastik oteli.</p>
+          <ul class="cy-bullets"><li>Hızlı mevsimlik değişim</li><li>Dijital balans ayarı</li><li>Lastik oteli</li><li>Jant ve lastik bakımı</li></ul>
+          <div class="svc-list" data-services="s5"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. MAĞAZA -->
+    <section class="cy-sec cy-wide" id="magaza" data-shot="shop">
       <div class="container">
-        <div class="campaign reveal">
-          <div class="big-badge" id="cBadge">%20</div>
-          <div>
-            <span class="eyebrow"><span class="dot"></span>Sınırlı Süre</span>
-            <h2 id="cTitle" style="margin-top:.6em">Kampanya</h2>
-            <p id="cText"></p>
-            <a class="btn btn-gold" id="cBtn" data-wa href="#">Kampanyadan Yararlan</a>
+        <div class="cy-panel cy-panel-wide fx-up">
+          <div class="head-row">
+            <div>
+              <span class="cy-kicker">Oto Bakım Ürünleri</span>
+              <h2 class="cy-h2">Mağaza &amp; <span class="accent">popüler ürünler</span></h2>
+              <p class="cy-p">Araç parfümünden bakım ürünlerine. Ankara'dan Türkiye'nin her yerine kargo.</p>
+            </div>
+            <a class="btn btn-glass magnetic" href="magaza.html">Tüm Ürünler
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
-          <div>
-            <div class="cd-label"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Kampanyanın bitmesine kalan süre</div>
-            <div class="countdown" id="countdown">
+          <div class="products-grid" id="popular"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. KAMPANYA -->
+    <section class="cy-sec" id="kampanya" data-shot="campaign">
+      <div class="container">
+        <div class="cy-campaign fx-blur" id="campaignBox">
+          <div class="cc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 2.1 3.1-.4.9 3 2.8 1.5-1 3 1 3-2.8 1.5-.9 3-3.1-.4L12 22l-2.4-2.1-3.1.4-.9-3-2.8-1.5 1-3-1-3 2.8-1.5.9-3 3.1.4z"/></svg><b id="cBadge">%</b></div>
+          <div class="cc-copy">
+            <span class="cy-kicker">Özel Kampanya</span>
+            <h2 class="cy-h2" id="cTitle">Kampanyalar</h2>
+            <p class="cy-p" id="cText">Şu an aktif kampanya yok. Güncel fırsatlar için WhatsApp'tan yazın.</p>
+          </div>
+          <div class="cc-side">
+            <div class="countdown" id="countdown" hidden>
               <div class="cd"><b data-cd="d">00</b><span>Gün</span></div>
               <div class="cd"><b data-cd="h">00</b><span>Saat</span></div>
               <div class="cd"><b data-cd="m">00</b><span>Dakika</span></div>
               <div class="cd"><b data-cd="s">00</b><span>Saniye</span></div>
             </div>
+            <a class="btn btn-neon btn-block magnetic" id="cBtn" data-wa href="#">Kampanyayı İncele</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- POPÜLER ÜRÜNLER -->
-    <section class="section" id="populer">
-      <div class="container">
-        <div class="head-row reveal">
-          <div class="section-head">
-            <span class="kicker">Mağaza</span>
-            <h2>Popüler ürünler & fırsatlar</h2>
-            <p>Parfümden bakım ürünlerine, aracınıza yakışan her şey.</p>
-          </div>
-          <a class="btn btn-line" href="magaza.html">Tüm Ürünler
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        <div class="products-grid" id="popular"></div>
-      </div>
-    </section>
-
-    <!-- SÜREÇ -->
-    <section class="section dark">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="kicker">Nasıl çalışıyoruz?</span>
-          <h2>4 adımda afilli bir araç</h2>
-        </div>
-        <div class="steps" id="steps"></div>
-      </div>
-    </section>
-
-    <!-- RANDEVU -->
-    <section class="section soft" id="randevu">
+    <!-- 9. ONLINE RANDEVU + 10. WHATSAPP -->
+    <section class="cy-sec cy-wide" id="randevu" data-shot="booking">
       <div class="container booking">
-        <div class="booking-info reveal" id="iletisim">
-          <span class="kicker" style="color:#0a7cc4;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase">Randevu & İletişim</span>
-          <h2>Randevunuzu saniyeler içinde alın</h2>
-          <p>Formu doldurun, talebiniz doğrudan WhatsApp'a hazır mesaj olarak gelsin. Size en kısa sürede dönüş yapalım.</p>
-          <div class="info-list">
-            <div class="info-item"><span class="fi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><small>Telefon</small><a data-tel href="tel:+905459606922">0545 960 69 22</a></div></div>
-            <div class="info-item"><span class="fi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Adres</small><a data-maplink href="#" target="_blank" rel="noopener"><b data-set="address">Şahintepe Mah. Anadolu Cad. No: 26/A Mamak / Ankara</b></a></div></div>
-            <div class="info-item"><span class="fi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Çalışma saatleri</small><b data-set="hours">—</b></div></div>
-            <div class="info-item"><span class="fi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>E-posta</small><a data-mail href="#">info@afillioto.online</a></div></div>
-          </div>
+        <div class="cy-panel fx-left">
+          <span class="cy-kicker">Online Randevu</span>
+          <h2 class="cy-h2">Randevunuzu <span class="accent">saniyeler içinde</span> alın</h2>
+          <p class="cy-p">Formu doldurun, talebiniz WhatsApp'a hazır mesaj olarak gelsin. En kısa sürede dönüş yapalım.</p>
+          <ol class="cy-steps" id="steps"></ol>
+          <a class="wa-cta magnetic" data-magnetic="0.15" data-wa href="#" id="whatsapp" data-cursor="Yaz">
+            <span class="wa-ic"><svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>
+            <span><small>WhatsApp iletişim hattı</small><b data-set="phone">0545 960 69 22</b></span>
+          </a>
         </div>
 
-        <form class="card-form reveal" id="bookingForm" novalidate>
+        <form class="card-form cy-form fx-right" id="bookingForm" novalidate>
           <h3>Randevu talebi</h3>
           <div class="form-grid">
             <div class="field"><label for="bName">Ad Soyad</label><input id="bName" name="name" autocomplete="name" required></div>
@@ -218,98 +280,88 @@
             <div class="field"><label for="bDate">Tarih</label><input id="bDate" name="date" type="date"></div>
             <div class="field full"><label for="bNote">Not</label><textarea id="bNote" name="note" placeholder="Eklemek istedikleriniz…"></textarea></div>
           </div>
-          <button class="btn btn-wa btn-block" type="submit" style="margin-top:1.25rem">
+          <button class="btn btn-wa btn-block magnetic" data-magnetic="0.08" type="submit" style="margin-top:1.1rem">
             <svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
             WhatsApp ile Randevu Gönder</button>
           <p class="form-note">Bilgileriniz yalnızca randevunuz için kullanılır.</p>
         </form>
       </div>
-      <div class="container" id="konum" style="margin-top:2.5rem">
-        <div class="map-wrap" id="map"></div>
-        <div class="map-bar">
-          <div><b>AFİLLİOTO · Mamak / Ankara</b><span data-set="address">Şahintepe Mah. Anadolu Cad. No: 26/A Mamak / Ankara</span></div>
-          <a class="btn btn-gold btn-sm" data-maplink href="#" target="_blank" rel="noopener">Yol Tarifi Al</a>
-        </div>
-      </div>
     </section>
 
-    <!-- SSS -->
-    <section class="section" id="sss">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="kicker">Sık sorulan sorular</span>
-          <h2>Merak edilenler</h2>
-        </div>
-        <div class="faq" id="faq"></div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top:0">
-      <div class="container">
-        <div class="cta-band reveal">
-          <div>
-            <h2>Aracınız bakım mı istiyor?</h2>
-            <p>Bize WhatsApp'tan yazın, size özel fiyat ve uygun saati hemen iletelim.</p>
+    <!-- 11. İLETİŞİM VE KONUM -->
+    <section class="cy-sec cy-wide" id="iletisim" data-shot="contact">
+      <div class="container contact-grid">
+        <div class="cy-panel fx-left" id="konum">
+          <span class="cy-kicker">İletişim &amp; Konum</span>
+          <h2 class="cy-h2">Bizi <span class="accent">Mamak'ta</span> ziyaret edin</h2>
+          <div class="info-list">
+            <a class="info-item" data-tel-link href="tel:+905459606922"><span class="fi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><small>Telefon</small><b data-set="phone">0545 960 69 22</b></div></a>
+            <a class="info-item" data-maplink href="#" target="_blank" rel="noopener"><span class="fi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><small>Adres · yol tarifi</small><b data-set="address">Şahintepe Mah. Anadolu Cad. No: 26/A Mamak / Ankara</b></div></a>
+            <div class="info-item"><span class="fi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Çalışma saatleri</small><b data-set="hours">Her gün 08:00 – 20:00</b></div></div>
+            <a class="info-item" id="mailItem" href="#"><span class="fi"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><small>E-posta</small><b data-set="email"></b></div></a>
           </div>
-          <a class="btn btn-dark" data-wa href="#">WhatsApp'tan Yazın</a>
+          <div class="map-wrap" id="map"></div>
+          <a class="btn btn-neon btn-block magnetic" data-magnetic="0.08" data-maplink href="#" target="_blank" rel="noopener" style="margin-top:.85rem">Yol Tarifi Al</a>
+        </div>
+        <div class="cy-panel fx-right" id="sss">
+          <span class="cy-kicker">Sık sorulan sorular</span>
+          <h2 class="cy-h2">Merak edilenler</h2>
+          <div class="faq" id="faq"></div>
         </div>
       </div>
-    </section>
-    <section class="section soft" id="bolge" style="padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)">
-      <div class="container seo-block">
-        <h2>Ankara Mamak'ta oto yıkama ve lastik değişimi</h2>
-        <p>AFİLLİOTO, <b>Ankara Mamak Şahintepe Mahallesi Anadolu Caddesi 26/A</b> adresinde detaylı iç-dış oto yıkama, oto kuaför, koltuk temizliği, seramik kaplama, pasta cila, motor temizliği ve lastik değişimi hizmeti verir. Mamak, Çankaya, Keçiören, Altındağ, Yenimahalle ve Ankara'nın tüm ilçelerinden müşterilerimizi bekliyoruz.</p>
-        <p>Araç parfümü, bakım ürünleri ve oto aksesuarlarını mağazamızdan sipariş verebilirsiniz. <b>Türkiye'nin her yerine kargo</b> ile gönderiyoruz. Randevu ve sipariş için <a data-tel href="tel:+905459606922">0545 960 69 22</a> numarasından bize ulaşın.</p>
+      <div class="container" id="bolge">
+        <div class="cy-panel seo-block fx-up">
+          <h2>Ankara Mamak'ta oto yıkama ve lastik değişimi</h2>
+          <p>AFİLLİOTO, <b>Ankara Mamak Şahintepe Mahallesi Anadolu Caddesi 26/A</b> adresinde detaylı iç-dış oto yıkama, oto kuaför, koltuk temizliği, seramik kaplama, pasta cila, motor temizliği ve lastik değişimi hizmeti verir. Mamak, Çankaya, Keçiören, Altındağ, Yenimahalle ve Ankara'nın tüm ilçelerinden müşterilerimizi bekliyoruz.</p>
+          <p>Araç parfümü, bakım ürünleri ve oto aksesuarlarını mağazamızdan sipariş verebilirsiniz. <b>Türkiye'nin her yerine kargo</b> ile gönderiyoruz. Randevu ve sipariş için <a data-tel href="tel:+905459606922">0545 960 69 22</a> numarasından bize ulaşın.</p>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer cy-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="./" class="logo"><img class="logo-img" src="assets/img/logo-128.png" alt="AFİLLİOTO logo" width="44" height="44"><span>AFİLLİ<b>OTO</b></span></a>
-          <p style="margin-top:1rem" data-set="slogan">Oto Bakım · Oto Kuaför · Lastik · Aksesuar</p>
+          <a href="./" class="logo"><img class="logo-img" src="assets/img/logo-128.png" alt="AFİLLİOTO logo" width="56" height="56"><span>AFİLLİ<b>OTO</b></span></a>
+          <p style="margin-top:1rem" data-set="slogan">Mamak / Ankara · Oto Yıkama · Oto Kuaför · Lastik Değişimi</p>
           <div class="social" data-social></div>
         </div>
-        <div>
-          <h4>Kurumsal</h4>
-          <ul><li><a href="#hizmetler">Hizmetler</a></li><li><a href="#kampanya">Kampanyalar</a></li><li><a href="#sss">SSS</a></li><li><a href="#iletisim">İletişim</a></li></ul>
-        </div>
-        <div>
-          <h4>Mağaza</h4>
-          <ul id="footerCats"><li><a href="magaza.html">Tüm ürünler</a></li></ul>
-        </div>
-        <div>
-          <h4>İletişim</h4>
-          <ul>
-            <li><a data-tel href="#"></a></li>
-            <li><a data-mail href="#"></a></li>
-            <li data-set="address"></li>
-            <li data-set="hours"></li>
-          </ul>
-        </div>
+        <div><h4>Hizmetler</h4><ul><li><a href="#yikama">Oto Yıkama</a></li><li><a href="#pasta-cila">Pasta &amp; Cila</a></li><li><a href="#seramik">Seramik Kaplama</a></li><li><a href="#lastik">Lastik &amp; Balans</a></li></ul></div>
+        <div><h4>Mağaza</h4><ul id="footerCats"><li><a href="magaza.html">Tüm ürünler</a></li></ul></div>
+        <div><h4>İletişim</h4><ul><li><a data-tel href="tel:+905459606922">0545 960 69 22</a></li><li data-set="address"></li><li data-set="hours"></li></ul></div>
       </div>
-      <div class="footer-bottom">
-        <span>© <span data-year></span> AFİLLİOTO. Tüm hakları saklıdır.</span>
-        <span>afillioto.online</span>
-      </div>
+      <div class="footer-bottom"><span>© <span data-year></span> AFİLLİOTO. Tüm hakları saklıdır.</span><span>afillioto.online</span></div>
     </div>
   </footer>
 
-  <a class="wa-float" data-wa href="#" aria-label="WhatsApp ile iletişime geçin">
-    <svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-    <span>WhatsApp</span>
-  </a>
-
   <nav class="bottom-nav" aria-label="Hızlı menü">
-    <a href="./" data-bn="home" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Ana Sayfa</span></a>
-    <a href="./#hizmetler"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7c3.6 4.3 6 7.7 6 10.8A6 6 0 0 1 6 13.5c0-3.1 2.4-6.5 6-10.8z"/></svg><span>Hizmetler</span></a>
-    <a href="magaza.html" data-bn="shop"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Mağaza</span></a>
-    <a href="./#konum"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Konum</span></a>
+    <a href="#hero" aria-current="page"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Ana Sayfa</span></a>
+    <a href="#yikama"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Hizmetler</span></a>
+    <a href="#magaza"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11l2-8H6.2"/></svg><span>Mağaza</span></a>
+    <a href="#randevu" class="bn-main"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Randevu</span></a>
     <a class="bn-wa" data-wa href="#"><svg class="ic" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
   </nav>
-  <script src="assets/js/core.js?v=20261217c"></script>
-  <script src="assets/js/home.js?v=20261217c"></script>
+
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
+  <script src="assets/js/core.js?v=20261222a"></script>
+  <script src="assets/js/home.js?v=20261222a"></script>
+  <script src="assets/js/cursor.js?v=20261222a"></script>
+  <script type="module">
+    import { initScene } from './assets/js/scene3d.js?v=20261222a';
+    const loader = document.getElementById('loader');
+    const bar = document.getElementById('loaderBar'), pct = document.getElementById('loaderPct');
+    const done = () => { if (!loader.isConnected) return; loader.classList.add('done'); document.documentElement.classList.add('scene-ready'); setTimeout(() => loader.remove(), 900); };
+    const failSafe = setTimeout(done, 9000);
+    initScene({
+      canvas: document.getElementById('scene'),
+      onProgress: p => { const v = Math.round(p * 100); bar.style.width = v + '%'; pct.textContent = v + '%'; },
+      onFail: () => { clearTimeout(failSafe); done(); }
+    }).then(api => {
+      clearTimeout(failSafe); bar.style.width = '100%'; pct.textContent = '100%'; done();
+      window.AFL3D = api;
+      document.querySelectorAll('[data-rot]').forEach(b => b.addEventListener('click', () => api && api.rotateBy(Number(b.dataset.rot) * Math.PI / 4)));
+    }).catch(err => { console.error(err); document.documentElement.classList.add('no-webgl'); done(); });
+  </script>
 </body>
 </html>

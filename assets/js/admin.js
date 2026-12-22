@@ -359,6 +359,10 @@
         { k: 'heroTitle', label: 'Büyük başlık', full: true },
         { k: 'heroText', label: 'Açıklama', type: 'textarea', full: true }
       ], s);
+      formPanel(c, 'Hakkımızda', 'Ana sayfadaki Hakkımızda bölümünün başlığı ve metni.', [
+        { k: 'aboutTitle', label: 'Başlık', full: true },
+        { k: 'aboutText', label: 'Metin', type: 'textarea', rows: 5, full: true }
+      ], s);
       formPanel(c, 'Duyuru çubuğu', 'Sitenin en üstündeki ince altın şerit.', [
         { k: 'announcementActive', label: 'Duyuruyu göster', type: 'switch', full: true },
         { k: 'announcement', label: 'Duyuru metni', full: true }

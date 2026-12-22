@@ -3,8 +3,8 @@
     "siteName": "AFİLLİOTO",
     "slogan": "Mamak / Ankara · Oto Yıkama · Oto Kuaför · Lastik Değişimi",
     "heroBadge": "Ankara Mamak · Premium Oto Bakım",
-    "heroTitle": "Aracınız *afilli*, siz rahat.",
-    "heroText": "Detaylı yıkamadan seramik kaplamaya, lastik değişiminden araç parfümüne kadar aracınızla ilgili her şey tek adreste. Randevunuzu WhatsApp'tan saniyeler içinde alın.",
+    "heroTitle": "Aracınız *Afilli* Bakımda!",
+    "heroText": "Detaylı yıkama, seramik kaplama, oto bakım ve tüm oto kuaför hizmetlerinde premium kalite.",
     "whatsapp": "905459606922",
     "whatsappMessage": "Merhaba AFİLLİOTO, bilgi almak istiyorum.",
     "phone": "0545 960 69 22",
@@ -21,7 +21,9 @@
     "shipping": "Mağazadan teslim veya Türkiye'nin her yerine kargo",
     "adminHash": "a8d773b5865cc76b46226a63b78ee894f6c83bf1905684b1badb6a4f363a386c",
     "heroImage": "assets/img/hero-car.webp",
-    "logo": ""
+    "logo": "",
+    "aboutTitle": "Mamak'ın afilli oto bakım garajı",
+    "aboutText": "AFİLLİOTO; Ankara Mamak Şahintepe'de oto yıkama, oto kuaför, seramik kaplama, pasta cila ve lastik hizmetlerini tek çatı altında sunar. Her aracı kendi aracımız gibi, profesyonel ürünler ve titiz bir işçilikle teslim ediyoruz."
   },
   "campaign": {
     "active": true,
