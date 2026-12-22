@@ -1,9 +1,12 @@
 /* AFİLLİOTO – Panel köprüsü
    Panel artık GitHub anahtarı (token) istemez. Kayıtlar, anahtarı güvenle
-   saklayan sunucu (xenahub.online/api/afl) üzerinden yapılır; yönetim şifresi yeterlidir. */
+   saklayan sunucu (Cloudflare Worker) üzerinden yapılır; yönetim şifresi yeterlidir. */
 (function () {
   'use strict';
-  var API = 'https://xenahub.online/api/afl';
+  // Kayıt sunucusu adresi (Cloudflare Worker). Boşsa köprü kapalıdır ve panel doğrudan GitHub'a bağlanır.
+  // Kurulum: tools/cloudflare-worker.js dosyasının başındaki adımlar.
+  var API = '';
+  if (!API) { try { var g = JSON.parse(localStorage.getItem('afl_github') || '{}'); if (g.token === 'sunucuda-saklaniyor') localStorage.removeItem('afl_github'); } catch (e) {} return; }
   var OWNER = 'yamannerhan', REPO = 'afillioto';
   var PW = 'afl_pw', PENDING = 'afl_pw_new';
   var GH = 'https://api.github.com/repos/' + OWNER + '/' + REPO;

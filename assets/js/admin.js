@@ -505,7 +505,7 @@
       const cfg = gh.cfg();
       const p = document.createElement('div'); p.className = 'panel';
       const bridge = cfg.token === 'sunucuda-saklaniyor';
-      p.innerHTML = '<h3>GitHub bağlantısı</h3>' + (bridge ? '<div class="notice warn" style="margin:.5rem 0 1rem">Panel şu an kayıtları <b>xenahub.online</b> sunucusu üzerinden yapıyor. O sunucu hata verirse kendi GitHub anahtarınızı aşağıya girin; kayıtlar doğrudan GitHub\'a yapılır.</div>' : '<div class="notice ok" style="margin:.5rem 0 1rem">Kayıtlar kendi anahtarınızla doğrudan GitHub\'a yapılıyor.</div>') + '<p class="hint">Bu bilgiler <b>yalnızca bu cihazın tarayıcısında</b> saklanır, sitede yayınlanmaz. Her yeni cihazda bir kez girmeniz gerekir.</p>' +
+      p.innerHTML = '<h3>GitHub bağlantısı</h3>' + (bridge ? '<div class="notice warn" style="margin:.5rem 0 1rem">Panel şu an kayıtları kayıt sunucusu üzerinden yapıyor. O sunucu hata verirse kendi GitHub anahtarınızı aşağıya girin; kayıtlar doğrudan GitHub\'a yapılır.</div>' : '<div class="notice ok" style="margin:.5rem 0 1rem">Kayıtlar kendi anahtarınızla doğrudan GitHub\'a yapılıyor.</div>') + '<p class="hint">Bu bilgiler <b>yalnızca bu cihazın tarayıcısında</b> saklanır, sitede yayınlanmaz. Her yeni cihazda bir kez girmeniz gerekir.</p>' +
         '<div class="fgrid">' +
         fieldHTML({ k: 'owner', label: 'GitHub kullanıcı adı', ph: 'kullaniciadi' }, cfg.owner) +
         fieldHTML({ k: 'repo', label: 'Depo (repository) adı', ph: 'afillioto' }, cfg.repo) +
