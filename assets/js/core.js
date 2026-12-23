@@ -60,7 +60,7 @@
 
   /* Panel kayıt sunucusu (Cloudflare Worker). Adres girildiğinde site içeriği oradan okunur,
      panel de GitHub anahtarı istemeden yalnızca şifreyle kaydeder. Boşsa data/site.json kullanılır. */
-  const API = '';
+  const API = 'https://afillioto-panel.erhanyaman-tr.workers.dev';
 
   async function loadData() {
     // Yönetim panelinden "önizleme" açıldıysa taslağı göster
