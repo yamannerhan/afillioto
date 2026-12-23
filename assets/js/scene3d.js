@@ -71,12 +71,12 @@ function neonEnvironment(renderer) {
   env.background = new THREE.Color(0x020306);
   const box = new THREE.Mesh(new THREE.BoxGeometry(30, 14, 30), new THREE.MeshBasicMaterial({ color: 0x05070c, side: THREE.BackSide }));
   env.add(box);
-  const strip = (w, h, color, x, y, z, ry = 0, rx = 0, k = 3) => {
+  const strip = (w, h, color, x, y, z, ry = 0, rx = 0, k = 3) => { k *= 0.5; color = 0xffffff;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(x, y, z); m.rotation.set(rx, ry, 0); env.add(m);
   };
   // tavan halkası ve ışık panelleri
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(3, 0.25, 8, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x9fefff).multiplyScalar(4) }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(3, 0.25, 8, 64), new THREE.MeshBasicMaterial({ color: new THREE.Color(0x9fefff).multiplyScalar(2) }));
   ring.rotation.x = Math.PI / 2; ring.position.y = 6; env.add(ring);
   strip(16, 1.2, 0xffffff, 0, 6.9, 0, 0, Math.PI / 2, 2.2);
   for (let i = -2; i <= 2; i++) strip(0.35, 9, i % 2 ? 0x1e7bff : 0x22e4ff, i * 4, 3, -14.5, 0, 0, 4);
@@ -99,11 +99,11 @@ export async function initScene(opts = {}) {
     mobile: coarse || small,
     dprMax: (coarse || small) ? 1.5 : 2,
     reflector: !(coarse || small),
-    bloom: !(coarse && small),
+    bloom: false,
     shadows: !(coarse || small),
-    rain: (coarse || small) ? 900 : 3200,
-    foam: (coarse || small) ? 240 : 700,
-    bubbles: (coarse || small) ? 40 : 110
+    rain: (coarse || small) ? 500 : 1400,
+    foam: (coarse || small) ? 120 : 300,
+    bubbles: (coarse || small) ? 12 : 30
   };
 
   let renderer;
@@ -114,41 +114,41 @@ export async function initScene(opts = {}) {
   renderer.setPixelRatio(dpr);
   renderer.setSize(innerWidth, innerHeight, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.92;
+  renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = Q.shadows;
   renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x03060c);
-  scene.fog = new THREE.FogExp2(0x03060c, Q.mobile ? 0.04 : 0.03);
+  scene.background = new THREE.Color(0x0b0e13);
+  scene.fog = new THREE.FogExp2(0x0b0e13, Q.mobile ? 0.03 : 0.024);
   scene.environment = neonEnvironment(renderer);
-  scene.environmentIntensity = 1.0;
+  scene.environmentIntensity = 0.75;
 
   const camera = new THREE.PerspectiveCamera(Q.mobile ? 50 : 38, innerWidth / innerHeight, 0.1, 120);
   camera.position.set(14, 6, 16);
 
   /* ---------- Işıklar ---------- */
-  scene.add(new THREE.HemisphereLight(0x5f8cff, 0x05070c, 0.35));
-  const key = new THREE.SpotLight(0xdff8ff, 70, 18, Math.PI / 5.5, 0.7, 1.4);
+  scene.add(new THREE.HemisphereLight(0xdfe6f0, 0x0b0e13, 0.55));
+  const key = new THREE.SpotLight(0xffffff, 32, 18, Math.PI / 4.5, 0.9, 1.6);
   key.position.set(0, 7.5, 0.5); key.target.position.set(0, 0, 0); key.castShadow = Q.shadows;
   key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004; key.shadow.radius = 4;
   scene.add(key, key.target);
-  const rimL = new THREE.PointLight(0x22e4ff, 40, 14, 1.6); rimL.position.set(-5, 2.2, -2); scene.add(rimL);
-  const rimR = new THREE.PointLight(0x1e7bff, 40, 14, 1.6); rimR.position.set(5, 2.4, -3); scene.add(rimR);
-  const mouseLight = new THREE.PointLight(0x7fe9ff, 26, 9, 1.8); mouseLight.position.set(3, 2, 4); scene.add(mouseLight);
-  const under = new THREE.PointLight(0x22e4ff, 8, 4, 2); under.position.set(0, 0.15, 0); scene.add(under);
+  const rimL = new THREE.PointLight(0xcfe6ff, 10, 14, 1.8); rimL.position.set(-5, 2.2, -2); scene.add(rimL);
+  const rimR = new THREE.PointLight(0xffffff, 10, 14, 1.8); rimR.position.set(5, 2.4, -3); scene.add(rimR);
+  const mouseLight = new THREE.PointLight(0xffffff, 5, 8, 2); mouseLight.position.set(3, 2, 4); scene.add(mouseLight);
+  const under = new THREE.PointLight(0x22e4ff, 0, 3.5, 2); under.position.set(0, 0.15, 0); scene.add(under);
 
   /* ---------- Zemin ---------- */
   const floorGroup = new THREE.Group(); scene.add(floorGroup);
   if (Q.reflector) {
-    const mirror = new Reflector(new THREE.PlaneGeometry(60, 60), { textureWidth: Math.round(innerWidth * dpr * 0.6), textureHeight: Math.round(innerHeight * dpr * 0.6), color: 0x6b7a90, clipBias: 0.003 });
+    const mirror = new Reflector(new THREE.PlaneGeometry(60, 60), { textureWidth: Math.round(innerWidth * dpr * 0.6), textureHeight: Math.round(innerHeight * dpr * 0.6), color: 0x30363f, clipBias: 0.003 });
     mirror.rotation.x = -Math.PI / 2; mirror.position.y = -0.002; floorGroup.add(mirror);
   }
   const floorTex = floorTexture();
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({
     color: 0x05080e, metalness: Q.reflector ? 0.2 : 0.75, roughness: Q.reflector ? 0.55 : 0.22,
-    transparent: Q.reflector, opacity: Q.reflector ? 0.82 : 1, emissive: 0xffffff, emissiveMap: floorTex, emissiveIntensity: 0.22
+    transparent: Q.reflector, opacity: Q.reflector ? 0.82 : 1, emissive: 0xffffff, emissiveMap: floorTex, emissiveIntensity: 0.04
   }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; floorGroup.add(floor);
 
@@ -156,9 +156,9 @@ export async function initScene(opts = {}) {
   const turntable = new THREE.Group(); scene.add(turntable);
   const plat = new THREE.Mesh(new THREE.CylinderGeometry(3.3, 3.4, 0.1, 96), new THREE.MeshStandardMaterial({ color: 0x0b0f16, metalness: 0.9, roughness: 0.28 }));
   plat.position.y = 0.05; plat.receiveShadow = true; turntable.add(plat);
-  const platTop = new THREE.Mesh(new THREE.CircleGeometry(3.28, 96), new THREE.MeshStandardMaterial({ color: 0x0a0d13, metalness: 0.85, roughness: 0.3, emissive: 0xffffff, emissiveMap: platformTexture(), emissiveIntensity: 0.55 }));
+  const platTop = new THREE.Mesh(new THREE.CircleGeometry(3.28, 96), new THREE.MeshStandardMaterial({ color: 0x0a0d13, metalness: 0.85, roughness: 0.3, emissive: 0xffffff, emissiveMap: platformTexture(), emissiveIntensity: 0.12 }));
   platTop.rotation.x = -Math.PI / 2; platTop.position.y = 0.101; platTop.receiveShadow = true; turntable.add(platTop);
-  const neonMat = c => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(1.6), toneMapped: false });
+  const neonMat = c => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(0.45) });
   const edge = new THREE.Mesh(new THREE.TorusGeometry(3.36, 0.035, 10, 160), neonMat(0x22e4ff)); edge.rotation.x = Math.PI / 2; edge.position.y = 0.1; scene.add(edge);
   const edge2 = new THREE.Mesh(new THREE.TorusGeometry(3.62, 0.018, 8, 160), neonMat(0x1e7bff)); edge2.rotation.x = Math.PI / 2; edge2.position.y = 0.02; scene.add(edge2);
 
@@ -174,7 +174,7 @@ export async function initScene(opts = {}) {
     vertexShader: 'varying vec3 vN; varying vec3 vV; varying float vY; void main(){ vec4 wp = modelMatrix * vec4(position,1.0); vY = position.y; vN = normalize(normalMatrix*normal); vV = normalize(-(viewMatrix*wp).xyz); gl_Position = projectionMatrix*viewMatrix*wp; }',
     fragmentShader: 'uniform vec3 uColor; uniform float uTime; uniform float uOpacity; varying vec3 vN; varying vec3 vV; varying float vY; void main(){ float h = clamp((vY+2.3)/4.6,0.0,1.0); float f = pow(1.0-abs(dot(vN,vV)),1.5); float n = 0.85+0.15*sin(vY*6.0+uTime*2.0); gl_FragColor = vec4(uColor, uOpacity*h*(0.35+f)*n); }'
   });
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.4, 4.6, 64, 1, true), beamMat); beam.position.y = 2.3; scene.add(beam);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.4, 4.6, 64, 1, true), beamMat); beam.position.y = 2.3; beam.visible = false; scene.add(beam);
 
   /* ---------- Mimari: kolonlar, neon şeritler, tavan kirişleri ---------- */
   const arch = new THREE.Group(); scene.add(arch);
@@ -212,7 +212,7 @@ export async function initScene(opts = {}) {
   };
   for (let i = 0; i < Q.rain; i++) resetDrop(i, true);
   rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
-  const rainMat = new THREE.PointsMaterial({ color: 0xbff4ff, size: Q.mobile ? 0.045 : 0.035, map: glowTexture(), transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending });
+  const rainMat = new THREE.PointsMaterial({ color: 0xbff4ff, size: Q.mobile ? 0.035 : 0.025, map: glowTexture(), transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending });
   const rain = new THREE.Points(rainGeo, rainMat); scene.add(rain);
 
   /* ---------- Köpük / sıçrama ---------- */
@@ -266,11 +266,11 @@ export async function initScene(opts = {}) {
         if (o.isMesh) {
           o.castShadow = Q.shadows; o.receiveShadow = Q.shadows; carMeshes.push(o);
           const m = o.material;
-          if (m && m.name === 'paint') { m.envMapIntensity = 1.6; m.clearcoat = 1; m.clearcoatRoughness = 0.03; }
-          if (m && m.name === 'glass') { m.envMapIntensity = 2; }
-          if (m && m.name === 'headlight') { m.emissiveIntensity = 1.6; }
-          if (m && m.name === 'taillight') { m.emissiveIntensity = 2.2; }
-          if (m && m.name === 'chrome') m.envMapIntensity = 1.6;
+          if (m && m.name === 'paint') { m.envMapIntensity = 0.9; m.clearcoat = 1; m.clearcoatRoughness = 0.03; }
+          if (m && m.name === 'glass') { m.envMapIntensity = 1.1; }
+          if (m && m.name === 'headlight') { m.emissiveIntensity = 0.5; }
+          if (m && m.name === 'taillight') { m.emissiveIntensity = 0.8; }
+          if (m && m.name === 'chrome') m.envMapIntensity = 1.0;
         }
         if (/^Wheel\d/.test(o.name)) wheels.push(o);
       });
@@ -284,7 +284,7 @@ export async function initScene(opts = {}) {
   if (Q.bloom) {
     composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), Q.mobile ? 0.45 : 0.55, 0.42, 0.9);
+    bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), Q.mobile ? 0.22 : 0.28, 0.35, 0.96);
     if (Q.mobile) bloom.resolution.set(innerWidth / 2, innerHeight / 2);
     composer.addPass(bloom);
     composer.addPass(new OutputPass());
@@ -410,12 +410,11 @@ export async function initScene(opts = {}) {
 
     // ışıklar mouse'a tepki verir
     mouseLight.position.lerp(tmpB.set(S.pointerS.x * 5, 1.6 + S.pointerS.y * 1.8, 3.2), 0.08);
-    mouseLight.color.copy(S.light);
-    rimL.color.copy(S.light); edge.material.color.copy(S.light).multiplyScalar(1.6);
-    haloRing2.material.color.copy(S.light).multiplyScalar(1.6);
-    beamMat.uniforms.uTime.value = time; beamMat.uniforms.uOpacity.value = 0.035 + 0.05 * Math.min(1, S.rain);
-    under.intensity = 6 + Math.sin(time * 2) * 2 + (S.hover ? 10 : 0);
-    key.intensity = 70 + (S.hover ? 35 : 0);
+    edge.material.color.copy(S.light).multiplyScalar(0.45);
+    haloRing2.material.color.copy(S.light).multiplyScalar(0.45);
+    beamMat.uniforms.uTime.value = time; beamMat.uniforms.uOpacity.value = 0;
+    under.intensity = 0;
+    key.intensity = 32 + (S.hover ? 6 : 0);
 
     // yağmur
     const rp = rainGeo.attributes.position.array; const rainOn = S.rain;
@@ -423,7 +422,7 @@ export async function initScene(opts = {}) {
       rp[i * 3 + 1] -= rainVel[i] * dt * (0.4 + rainOn);
       if (rp[i * 3 + 1] < 0.1) resetDrop(i, false);
     }
-    rainGeo.attributes.position.needsUpdate = true; rainMat.opacity = Math.min(0.6, rainOn * 0.42);
+    rainGeo.attributes.position.needsUpdate = true; rainMat.opacity = Math.min(0.22, rainOn * 0.14);
     rain.visible = rainOn > 0.02;
 
     // köpük
@@ -434,7 +433,7 @@ export async function initScene(opts = {}) {
       foamVel[i * 3 + 1] -= dt * 3.2;
       fp[i * 3] += foamVel[i * 3] * dt; fp[i * 3 + 1] = Math.max(0.12, fp[i * 3 + 1] + foamVel[i * 3 + 1] * dt); fp[i * 3 + 2] += foamVel[i * 3 + 2] * dt;
     }
-    foamGeo.attributes.position.needsUpdate = true; foamMat.opacity = Math.min(0.6, S.foam * 0.4); foam.visible = S.foam > 0.02;
+    foamGeo.attributes.position.needsUpdate = true; foamMat.opacity = Math.min(0.25, S.foam * 0.15); foam.visible = S.foam > 0.02;
 
     // kabarcıklar
     const bp = bubGeo.attributes.position.array;
@@ -445,9 +444,9 @@ export async function initScene(opts = {}) {
     bubGeo.attributes.position.needsUpdate = true;
 
     // kıvılcım + kalkan
-    sparkMat.opacity = S.sparkle * (0.6 + 0.4 * Math.sin(time * 6));
+    sparkMat.opacity = S.sparkle * 0.25;
     sparkMat.size = 0.05 + 0.06 * Math.abs(Math.sin(time * 4));
-    shieldMat.opacity = S.shield * 0.32; shield.visible = S.shield > 0.02;
+    shieldMat.opacity = S.shield * 0.12; shield.visible = S.shield > 0.02;
     shield.rotation.y = time * 0.25; const sp = 1 + Math.sin(time * 2) * 0.01 * S.shield; shield.scale.set(2.9 * sp, 1.25 * sp, 1.35 * sp);
     halo.rotation.y = time * 0.1;
 

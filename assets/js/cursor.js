@@ -29,7 +29,7 @@
     if (!visible) { visible = true; root.classList.add('cursor-on'); r.x = m.x; r.y = m.y; }
   }, { passive: true });
   document.addEventListener('mouseleave', () => { visible = false; root.classList.remove('cursor-on'); });
-  addEventListener('pointerdown', () => { root.classList.add('cursor-down'); burst(m.x, m.y, 18); });
+  addEventListener('pointerdown', () => { root.classList.add('cursor-down'); });
   addEventListener('pointerup', () => root.classList.remove('cursor-down'));
 
   function burst(x, y, n) {
@@ -82,13 +82,13 @@
     root.style.setProperty('--mx', m.x + 'px'); root.style.setProperty('--my', m.y + 'px');
 
     // iz noktaları
-    if (visible) trail.push({ x: m.x, y: m.y, life: 1 });
+    // kurumsal görünüm: ışık izi kapalı
     for (const p of trail) p.life -= 0.05 * dt;
     while (trail.length && trail[0].life <= 0) trail.shift();
     if (trail.length > 28) trail.splice(0, trail.length - 28);
 
     // hıza bağlı partikül saçılımı
-    if (visible && speed > 2) {
+    if (false && visible && speed > 2) {
       const n = Math.min(4, Math.floor(speed / 6) + 1);
       for (let i = 0; i < n; i++) parts.push({ x: m.x, y: m.y, vx: -vx * 0.08 + (Math.random() - 0.5) * 1.6, vy: -vy * 0.08 + (Math.random() - 0.5) * 1.6, life: 1, size: 0.8 + Math.random() * 1.8, hue: 180 + Math.random() * 40 });
     }
@@ -117,7 +117,7 @@
       g.fillStyle = grd; g.beginPath(); g.arc(p.x, p.y, rad * 3, 0, Math.PI * 2); g.fill();
     }
     // imleç çevresinde yumuşak ışık
-    if (visible) {
+    if (false) {
       const glow = g.createRadialGradient(m.x, m.y, 0, m.x, m.y, 60);
       glow.addColorStop(0, 'rgba(34,228,255,' + (0.16 * fade).toFixed(3) + ')'); glow.addColorStop(1, 'rgba(34,228,255,0)');
       g.fillStyle = glow; g.beginPath(); g.arc(m.x, m.y, 60, 0, Math.PI * 2); g.fill();
