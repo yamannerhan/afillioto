@@ -27,7 +27,7 @@
     try { st = await (await fetch(API + '/assistant/status', { cache: 'no-store' })).json(); } catch (e) { return; }
     if (!st.ready || !st.enabled) return;
     try { const d = await AFL.loadData(); const s = d.settings || {}; S.name = s.assistantName || S.name; S.greeting = s.assistantGreeting || ''; } catch (e) {}
-    if (!S.greeting) S.greeting = 'Merhaba, ben ' + S.name + '! AFİLLİOTO\'ya hoş geldiniz. Oto yıkamadan seramik kaplamaya, lastik değişiminden ürünlerimize kadar her şeyi size anlatabilirim. Merak ettiğiniz bir hizmete tıklayın ya da bana sorun.';
+    if (!S.greeting) S.greeting = 'Merhaba, ben ' + S.name + '! AFİLLİOTO\'ya hoş geldiniz. Ben sağ alt köşedeyim; bana dokunarak sesli ya da yazılı soru sorabilir, fiyatları öğrenebilir ve randevu alabilirsiniz. Merak ettiğiniz bir hizmete tıklarsanız size hemen anlatırım.';
     build();
   }
 
@@ -71,7 +71,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.open) close(); });
 
     // ilk ziyarette karşılama baloncuğu
-    if (!S.off && !sessionStorage.getItem('afl_ai_seen')) setTimeout(() => { if (!S.open) bubble.hidden = false; }, 2500);
+    if (!S.off && !sessionStorage.getItem('afl_ai_greeted')) setTimeout(autoGreet, 1500);
     watchClicks();
   }
 
@@ -81,6 +81,27 @@
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
     muteBtn.setAttribute('aria-label', S.mute ? 'Sesi aç' : 'Sesi kapat');
     root.classList.toggle('is-muted', S.mute);
+  }
+
+  /* Siteye girince sesli karşılama. Tarayıcılar sesi ilk dokunuşa kadar engelleyebilir:
+     engellenirse ziyaretçinin sayfadaki ilk dokunuşunda/tıklamasında konuşur. */
+  function autoGreet() {
+    if (S.off || S.open || sessionStorage.getItem('afl_ai_greeted')) return;
+    bubble.querySelector('span').textContent = 'Sağ alttayım, bana dokunup konuşabilirsiniz';
+    bubble.hidden = false;
+    const speakGreeting = () => {
+      if (sessionStorage.getItem('afl_ai_greeted') || S.off) return;
+      sessionStorage.setItem('afl_ai_greeted', '1');
+      S.history.push({ role: 'model', text: S.greeting });
+      try { sessionStorage.setItem('afl_ai_hist', JSON.stringify(S.history)); } catch (e) {}
+      addMsg('model', S.greeting, true);
+      speak(S.greeting, true);
+    };
+    V.unlock();
+    if (V.unlocked()) return speakGreeting();
+    setTimeout(() => { if (V.unlocked()) speakGreeting(); }, 300);
+    const once = () => { ['pointerdown', 'touchstart', 'keydown'].forEach(ev => document.removeEventListener(ev, once, true)); V.unlock(); setTimeout(speakGreeting, 60); };
+    ['pointerdown', 'touchstart', 'keydown'].forEach(ev => document.addEventListener(ev, once, true));
   }
 
   function openPanel(greet) {
@@ -112,31 +133,37 @@
 
   /* ---------------- Konuşma ---------------- */
   async function post(path, body) {
-    const r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const ac = new AbortController(), to = setTimeout(() => ac.abort(), 20000);
+    let r;
+    try { r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ac.signal }); }
+    catch (e) { throw new Error('Bağlantı yavaş, cevap gelmedi. Lütfen tekrar sorun ya da WhatsApp\'tan yazın.'); }
+    finally { clearTimeout(to); }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(j.error || 'Asistan şu an yanıt veremiyor');
     return j;
   }
   async function speak(text, cache) {
     if (S.mute || !text) return;
-    try { const a = await post('/tts', { text, cache: !!cache }); await V.playPCM(a.audio, a.sampleRate); } catch (e) { if (!S.mute) await V.fallback(text); }
+    const id = (S.speakId = (S.speakId || 0) + 1); // eski bir cevabın sesi yenisinin üstüne binmesin
+    try { const a = await post('/tts', { text, cache: !!cache }); if (id === S.speakId && !S.mute) await V.playPCM(a.audio, a.sampleRate); }
+    catch (e) { if (id === S.speakId && !S.mute) await V.fallback(text); }
   }
   function say(text, cache) { addMsg('model', text); speak(text, cache); }
 
   async function ask(q, context) {
     if (S.busy) return;
     if (!S.open) openPanel(false);
-    V.stop(); S.busy = true;
+    V.stop(); S.speakId = (S.speakId || 0) + 1; S.busy = true;
     if (q) addMsg('user', q);
     typing(true);
     try {
       const hist = S.history.slice(0, q ? -1 : undefined).slice(-8);
       const r = await post('/assistant', { message: q || '', context: context || '', history: hist });
       typing(false);
+      S.busy = false;
       addMsg('model', r.say);
-      const spoken = speak(r.say);
+      speak(r.say);
       if (r.goto) setTimeout(() => go(r.goto), q ? 700 : 0);
-      await spoken;
     } catch (e) { typing(false); addMsg('model', e.message); }
     finally { S.busy = false; }
   }

@@ -169,6 +169,8 @@ export default {
 /* ================= Sesli asistan yardımcıları ================= */
 const GEMINI = 'https://generativelanguage.googleapis.com/v1beta';
 const TEXT_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.0-flash'];
+// Site asistanı için en hızlı modeller önce (kısa cevaplar, düşünme kapalı)
+const FAST_MODELS = ['gemini-2.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
 const TTS_MODELS = ['gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts'];
 const VOICES = ['Kore', 'Aoede', 'Leda', 'Zephyr', 'Charon', 'Puck', 'Fenrir', 'Orus'];
 const SECTIONS = { hero: 'Ana ekran', hakkimizda: 'Hakkımızda', yikama: 'Oto yıkama', 'pasta-cila': 'Pasta & cila', seramik: 'Seramik kaplama', lastik: 'Lastik değişimi & balans', magaza: 'Mağaza', kampanya: 'Kampanya', randevu: 'Online randevu', iletisim: 'İletişim & konum', sss: 'Sık sorulan sorular' };
@@ -222,12 +224,15 @@ async function gemini(key, models, body) {
   // yoğunlukta (429/500/503) kısa bir bekleyip bir kez daha dene. Yalnızca geçersiz anahtarda hemen dur.
   for (const m of models) {
     for (let attempt = 0; attempt < 2; attempt++) {
-      const r = await fetch(GEMINI + '/models/' + m + ':generateContent?key=' + encodeURIComponent(key), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      // "Düşünme" kapalı: cevap çok daha hızlı gelir (2.0 modelleri bu ayarı tanımaz)
+      const b = JSON.parse(JSON.stringify(body));
+      if (b.generationConfig && !b.generationConfig.responseModalities && /2\.5|latest/.test(m)) b.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+      const r = await fetch(GEMINI + '/models/' + m + ':generateContent?key=' + encodeURIComponent(key), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
       if (r.ok) return r.json();
       const txt = await r.text();
       last = r.status + ' ' + txt.slice(0, 300);
       if (/API key not valid|API_KEY_INVALID/i.test(txt)) throw new Error('Gemini yanıt vermedi: ' + last);
-      if (attempt === 0 && (r.status === 429 || r.status >= 500) && !/limit: 0|free tier is not available/i.test(txt)) { await new Promise(res => setTimeout(res, 1200)); continue; }
+      if (attempt === 0 && (r.status === 429 || r.status >= 500) && !/limit: 0|free tier is not available/i.test(txt)) { await new Promise(res => setTimeout(res, 600)); continue; }
       break;
     }
   }
@@ -247,10 +252,10 @@ async function assistantReply(key, site, body) {
   let user = msg;
   if (!user && ctx === 'welcome') user = 'Siteye yeni giren ziyaretçiyi "Merhaba, ben ' + name + '" diye başlayarak karşıla ve neler yapabileceğini bir cümleyle söyle.';
   else if (!user && ctx.startsWith('urun:')) user = 'Ziyaretçi mağazada "' + ctx.slice(5) + '" ürününe tıkladı. Ürünü fiyatıyla 2 cümlede tanıt ve sepete eklemeye ya da WhatsApp\'tan sormaya davet et.';
-  else if (!user && ctx) user = 'Ziyaretçi sitede "' + (SECTIONS[ctx] || ctx) + '" bölümüne tıkladı. Bu konuyu fiyatlarıyla birlikte 2 cümlede tanıt ve randevuya davet et.';
+  else if (!user && ctx) user = 'Ziyaretçi sitede "' + (SECTIONS[ctx] || ctx) + '" bölümüne tıkladı. Bu konuyu fiyatlarıyla birlikte kısa 2 cümlede tanıt ve randevuya davet et.';
   if (!user) user = 'Merhaba';
   contents.push({ role: 'user', parts: [{ text: user }] });
-  const out = await gemini(key, TEXT_MODELS, {
+  const out = await gemini(key, FAST_MODELS, {
     systemInstruction: { parts: [{ text: system }] }, contents,
     generationConfig: { temperature: 0.6, maxOutputTokens: 400, responseMimeType: 'application/json',
       responseSchema: { type: 'OBJECT', properties: { say: { type: 'STRING' }, goto: { type: 'STRING' } }, required: ['say'] } }

@@ -7,6 +7,7 @@
   let ctx = null, src = null, analyser = null, playing = false;
   const listeners = new Set();
 
+  function unlocked() { return !!ctx && ctx.state === 'running'; }
   function unlock() {
     try {
       if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); analyser = ctx.createAnalyser(); analyser.fftSize = 64; analyser.connect(ctx.destination); }
@@ -58,15 +59,16 @@
   function listen(onText, onState) {
     if (!SR) return null;
     const r = new SR(); r.lang = 'tr-TR'; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
-    let final = '';
-    r.onresult = e => { let interim = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) final += t; else interim += t; } onText(final || interim, !!final); };
+    let final = '', lastInterim = '';
+    r.onresult = e => { let interim = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) final += t; else interim += t; } lastInterim = interim || lastInterim; onText(final || interim, !!final); };
     r.onstart = () => onState && onState(true);
-    r.onend = () => { onState && onState(false); if (final) onText(final, true, true); };
+    // Bazı telefonlar "kesin" sonucu vermeden durur: son duyulanı kullan
+    r.onend = () => { onState && onState(false); const t = (final || lastInterim).trim(); if (t) onText(t, true, true); };
     r.onerror = () => onState && onState(false);
     stop();
     try { r.start(); } catch (e) { return null; }
     return r;
   }
 
-  window.AFLVoice = { unlock, playPCM, fallback, stop, level, listen, canListen: !!SR, onPlaying: f => listeners.add(f), get playing() { return playing; } };
+  window.AFLVoice = { unlock, unlocked, playPCM, fallback, stop, level, listen, canListen: !!SR, onPlaying: f => listeners.add(f), get playing() { return playing; } };
 })();
