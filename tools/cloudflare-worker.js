@@ -88,7 +88,7 @@ export default {
         const text = String(body.text || '').slice(0, 900).trim();
         if (!text) return json({ error: 'Metin boş' }, 400);
         const voice = VOICES.includes((site.settings || {}).assistantVoice) ? site.settings.assistantVoice : 'Kore';
-        const cacheKey = 'tts2:' + voice + ':' + (await sha256(text)).slice(0, 32);
+        const cacheKey = 'tts3:' + voice + ':' + (await sha256(text)).slice(0, 32);
         if (body.cache) { const hit = await env.AFL.get(cacheKey); if (hit) { const i = hit.indexOf('|'); return json({ audio: hit.slice(i + 1), sampleRate: +hit.slice(0, i) || 24000, cached: true }); } }
         let audio;
         try { audio = await tts(key, text, voice); } catch (e) { return json({ error: 'Ses üretilemedi', fallback: true }, 502); }
@@ -351,7 +351,8 @@ async function adminAssistant(key, body) {
 
 async function tts(key, text, voice) {
   const out = await gemini(key, 'tts', {
-    contents: [{ parts: [{ text: 'Sıcak, güler yüzlü ve kurumsal bir tonla, doğal bir hızla Türkçe söyle: ' + speakable(text) }] }],
+    // Yalnızca okunacak metin gönderilir; talimat eklenirse model onu da sesli okuyor
+    contents: [{ parts: [{ text: speakable(text) }] }],
     generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } }
   });
   const part = ((out.candidates || [])[0] || {}).content?.parts?.find(p => p.inlineData);
