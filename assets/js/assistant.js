@@ -47,7 +47,7 @@
         '<form class="ai-form"><input class="ai-in" placeholder="Bir şey sorun ya da sayfa açtırın…" autocomplete="off" maxlength="500" aria-label="Mesaj">' +
           '<button type="button" class="ai-ic ai-mic" aria-label="Sesle sor" title="Sesle sor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>' +
           '<button class="ai-ic ai-send" aria-label="Gönder">' + icon('arrow') + '</button></form>' +
-        '<footer class="ai-foot"><button class="ai-disable">Asistanı kapat</button><span>Gemini ile çalışır</span></footer>' +
+        '<footer class="ai-foot"><button class="ai-disable">Asistanı kapat</button></footer>' +
       '</section>' +
       '<button class="ai-orb" aria-label="' + esc(S.name) + ' asistanı aç"><span class="ai-orb-in"><img src="assets/img/logo-128.png" alt=""></span><span class="ai-eq"><i></i><i></i><i></i><i></i></span><em>' + esc(S.name) + '</em></button>';
     document.body.appendChild(root); document.body.classList.add('has-ai');
@@ -106,7 +106,7 @@
 
   function openPanel(greet) {
     V.unlock();
-    S.open = true; S.active = true; bubble.hidden = true; panel.hidden = false; root.classList.add('is-open');
+    S.open = true; S.active = true; bubble.hidden = true; bubble.classList.remove('ai-peek'); clearTimeout(S.peekT); panel.hidden = false; root.classList.add('is-open');
     sessionStorage.setItem('afl_ai_seen', '1');
     if (greet && !sessionStorage.getItem('afl_ai_greeted')) { sessionStorage.setItem('afl_ai_greeted', '1'); say(S.greeting, true); }
     setTimeout(() => input.focus({ preventScroll: true }), 50);
@@ -150,9 +150,22 @@
   }
   function say(text, cache) { addMsg('model', text); speak(text, cache); }
 
+  // Sohbet kapalıyken kısa cevabı sağ alttaki baloncukta göster
+  function peek(text) {
+    if (S.open || S.off) return;
+    clearTimeout(S.peekT);
+    bubble.querySelector('b').textContent = S.name;
+    bubble.querySelector('span').textContent = text;
+    bubble.classList.add('ai-peek'); bubble.hidden = false;
+    S.peekT = setTimeout(() => { bubble.hidden = true; bubble.classList.remove('ai-peek'); }, Math.min(16000, 4000 + text.length * 70));
+  }
+
   async function ask(q, context) {
     if (S.busy) return;
-    if (!S.open) openPanel(false);
+    // Bir hizmete tıklanınca sohbet açılmaz; anlatım sesli + küçük baloncukta olur
+    const quiet = !q && !!context && !S.open;
+    if (!S.open && !quiet) openPanel(false);
+    if (quiet) root.classList.add('is-thinking');
     V.stop(); S.speakId = (S.speakId || 0) + 1; S.busy = true;
     if (q) addMsg('user', q);
     typing(true);
@@ -163,9 +176,12 @@
       S.busy = false;
       addMsg('model', r.say);
       speak(r.say);
-      if (r.goto) setTimeout(() => go(r.goto), q ? 700 : 0);
-    } catch (e) { typing(false); addMsg('model', e.message); }
-    finally { S.busy = false; }
+      if (r.goto) {
+        // Bir sayfa/hizmet açılırken sohbet küçülür, görülen yer kapanmasın; cevap baloncukta kalır
+        setTimeout(() => { if (S.open) close(); peek(r.say); go(r.goto); }, q ? 700 : 0);
+      } else if (quiet) peek(r.say);
+    } catch (e) { typing(false); if (quiet) peek(e.message); else addMsg('model', e.message); }
+    finally { S.busy = false; root.classList.remove('is-thinking'); }
   }
 
   function go(target) {
@@ -195,7 +211,7 @@
   /* ---------------- Tıklanan hizmeti otomatik anlat ---------------- */
   function watchClicks() {
     document.addEventListener('click', e => {
-      if (!S.active || S.off || e.target.closest('.ai-root')) return;
+      if (S.off || e.target.closest('.ai-root')) return; // asistan açıksa her hizmet tıklamasında anlatır
       let ctx = '';
       const a = e.target.closest('a[href*="#"]');
       if (a) { const id = (a.getAttribute('href').split('#')[1] || ''); if (SECTION_IDS.includes(id)) ctx = id; }

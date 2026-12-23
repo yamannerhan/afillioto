@@ -85,3 +85,10 @@
 .ai-act button { padding: 6px 12px; border-radius: 9px; border: 1px solid var(--ai-bd); background: #fff; font-weight: 700; font-size: .8rem; }
 .ai-act button.pri { background: var(--ai-acc); color: #fff; border-color: transparent; }
 @media (max-width: 900px) { .ai-admin { bottom: max(14px, env(safe-area-inset-bottom)); right: 10px; } .ai-admin .ai-orb em { display: none; } .ai-admin .ai-orb { padding: 4px; } }
+
+/* Kapalıyken gösterilen kısa cevap baloncuğu */
+.ai-bubble.ai-peek { max-width: 300px; }
+.ai-bubble.ai-peek span { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; color: inherit; font-size: .84rem; line-height: 1.45; margin-top: 3px; }
+.ai-root.is-thinking .ai-orb { animation: aiThink 1s ease-in-out infinite; }
+@keyframes aiThink { 50% { transform: scale(.94); opacity: .8; } }
+@media (max-width: 640px) { .ai-bubble.ai-peek { max-width: calc(100vw - 110px); } }
