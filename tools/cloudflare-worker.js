@@ -88,12 +88,12 @@ export default {
         const text = String(body.text || '').slice(0, 900).trim();
         if (!text) return json({ error: 'Metin boş' }, 400);
         const voice = VOICES.includes((site.settings || {}).assistantVoice) ? site.settings.assistantVoice : 'Kore';
-        const cacheKey = 'tts:' + voice + ':' + (await sha256(text)).slice(0, 32);
-        if (body.cache) { const hit = await env.AFL.get(cacheKey); if (hit) return json({ audio: hit, sampleRate: 24000, cached: true }); }
+        const cacheKey = 'tts2:' + voice + ':' + (await sha256(text)).slice(0, 32);
+        if (body.cache) { const hit = await env.AFL.get(cacheKey); if (hit) { const i = hit.indexOf('|'); return json({ audio: hit.slice(i + 1), sampleRate: +hit.slice(0, i) || 24000, cached: true }); } }
         let audio;
         try { audio = await tts(key, text, voice); } catch (e) { return json({ error: 'Ses üretilemedi', fallback: true }, 502); }
-        if (body.cache) await env.AFL.put(cacheKey, audio, { expirationTtl: 60 * 60 * 24 * 30 });
-        return json({ audio, sampleRate: 24000 });
+        if (body.cache) await env.AFL.put(cacheKey, audio.rate + '|' + audio.audio, { expirationTtl: 60 * 60 * 24 * 30 });
+        return json({ audio: audio.audio, sampleRate: audio.rate });
         } catch (e) { await noteProblem(env, e); throw e; }
       }
 
@@ -356,7 +356,27 @@ async function tts(key, text, voice) {
   });
   const part = ((out.candidates || [])[0] || {}).content?.parts?.find(p => p.inlineData);
   if (!part) throw new Error('Ses üretilemedi');
-  return part.inlineData.data; // base64, PCM 16-bit, 24 kHz, mono
+  return toPCM(part.inlineData.data, part.inlineData.mimeType || '');
+}
+
+// Bazı ses modelleri WAV (RIFF başlıklı), bazıları ham PCM döndürür. Hepsini ham PCM'e çevir.
+function toPCM(b64, mime) {
+  const rateFromMime = (mime.match(/rate=(\d+)/) || [])[1];
+  if (!b64.startsWith('UklGR')) return { audio: b64, rate: rateFromMime ? +rateFromMime : 24000 };
+  const bin = atob(b64), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  const dv = new DataView(u.buffer);
+  let rate = 24000, off = 12, start = 44, len = u.length - 44;
+  while (off + 8 <= u.length) {
+    const id = String.fromCharCode(u[off], u[off + 1], u[off + 2], u[off + 3]), size = dv.getUint32(off + 4, true);
+    if (id === 'fmt ') rate = dv.getUint32(off + 12, true);
+    if (id === 'data') { start = off + 8; len = Math.min(size, u.length - start); break; }
+    off += 8 + size + (size & 1);
+  }
+  let out = '';
+  const pcm = u.subarray(start, start + len);
+  for (let i = 0; i < pcm.length; i += 0x8000) out += String.fromCharCode.apply(null, pcm.subarray(i, i + 0x8000));
+  return { audio: btoa(out), rate };
 }
 
 async function sha256(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
