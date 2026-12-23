@@ -187,6 +187,7 @@
     { id: 'urunler', title: 'Ürünler', icon: 'bag' },
     { id: 'kategoriler', title: 'Kategoriler', icon: 'film' },
     { id: 'icerik', title: 'Özellik · Adım · SSS', icon: 'sparkle' },
+    { id: 'asistan', title: 'Sesli Asistan (AFİLLİ Aİ)', icon: 'star' },
     { id: 'github', title: 'GitHub Bağlantısı', icon: 'bolt' },
     { id: 'guvenlik', title: 'Şifre Değiştir & Yedek', icon: 'shield' }
   ];
@@ -535,6 +536,49 @@
       });
     },
 
+    asistan(c) {
+      const s = data.settings;
+      if (s.assistantEnabled === undefined) s.assistantEnabled = true;
+      const st = document.createElement('div'); st.className = 'panel';
+      st.innerHTML = '<h3>AFİLLİ Aİ durumu</h3><div data-st class="notice info">Kontrol ediliyor…</div>';
+      c.appendChild(st);
+      const box = st.querySelector('[data-st]');
+      if (!srv.on()) { box.className = 'notice warn'; box.textContent = 'Asistan için kayıt sunucusu gerekli.'; return; }
+      fetch(API + '/assistant/status', { cache: 'no-store' }).then(r => r.json()).then(j => {
+        box.className = 'notice ' + (j.ready ? 'ok' : 'warn');
+        box.innerHTML = j.ready ? '<b>Gemini anahtarı kayıtlı.</b> Asistan sitede ' + (s.assistantEnabled === false ? 'kapalı.' : 'açık ve çalışıyor.') : '<b>Gemini anahtarı henüz girilmedi.</b> Aşağıdan bir kez girin; bir daha sorulmaz.';
+      }).catch(() => { box.className = 'notice warn'; box.textContent = 'Sunucuya ulaşılamadı.'; });
+
+      formPanel(c, 'Asistan ayarları', 'Asistan sitedeki tüm fiyat, hizmet, ürün, kampanya ve SSS bilgilerini otomatik bilir. Değişiklikten sonra <b>Yayınla</b>\'ya basın.', [
+        { k: 'assistantEnabled', label: 'Asistan sitede açık', type: 'switch', full: true },
+        { k: 'assistantName', label: 'Asistanın adı', ph: 'AFİLLİ Aİ' },
+        { k: 'assistantVoice', label: 'Ses', type: 'select', options: [
+          { v: 'Kore', t: 'Kore · kadın, net ve kurumsal' }, { v: 'Aoede', t: 'Aoede · kadın, ferah' }, { v: 'Leda', t: 'Leda · kadın, genç' }, { v: 'Zephyr', t: 'Zephyr · kadın, parlak' },
+          { v: 'Charon', t: 'Charon · erkek, bilgilendirici' }, { v: 'Puck', t: 'Puck · erkek, enerjik' }, { v: 'Fenrir', t: 'Fenrir · erkek, heyecanlı' }, { v: 'Orus', t: 'Orus · erkek, güven veren' }] },
+        { k: 'assistantGreeting', label: 'Karşılama metni (boşsa standart metin)', type: 'textarea', full: true, ph: 'Merhaba, ben AFİLLİ Aİ! AFİLLİOTO\'ya hoş geldiniz…' }
+      ], s);
+
+      const kp = document.createElement('div'); kp.className = 'panel';
+      kp.innerHTML = '<h3>Gemini API anahtarı (bir kerelik)</h3><p class="hint">Anahtar yalnızca sunucuda saklanır; sitede ve panelde bir daha gösterilmez, ömür boyu geçerli kalır. Anahtarı <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="text-decoration:underline">aistudio.google.com/apikey</a> adresinden ücretsiz alabilirsiniz.</p>' +
+        '<div class="fgrid">' + fieldHTML({ k: 'gkey', label: 'Gemini API anahtarı', type: 'password', full: true, ph: 'AIza…' }, '') + '</div>' +
+        '<div class="btn-row"><button class="btn btn-dark btn-sm" data-key>Anahtarı kaydet</button><button class="btn btn-line btn-sm" data-delkey>Anahtarı sil</button></div><div data-kr style="margin-top:.8rem"></div>';
+      c.appendChild(kp);
+      const kr = kp.querySelector('[data-kr]');
+      const sendKey = async v => {
+        kr.innerHTML = '<div class="notice info">Kaydediliyor…</div>';
+        try { await srv.req('/assistant/key', { method: 'PUT', headers: srv.headers({ 'Content-Type': 'application/json' }), body: JSON.stringify({ key: v }) });
+          kr.innerHTML = '<div class="notice ok">' + (v ? '<b>Anahtar kaydedildi.</b> AFİLLİ Aİ sitede ve panelde hazır.' : 'Anahtar silindi.') + '</div>'; kp.querySelector('[data-k="gkey"]').value = '';
+          if (v && window.AFLAdminAI) window.AFLAdminAI.refresh();
+        } catch (e) { kr.innerHTML = '<div class="notice warn">' + esc(e.message) + '</div>'; }
+      };
+      kp.querySelector('[data-key]').onclick = () => { const v = kp.querySelector('[data-k="gkey"]').value.trim(); if (!v) return toast('Anahtarı yapıştırın'); sendKey(v); };
+      kp.querySelector('[data-delkey]').onclick = () => { if (confirm('Gemini anahtarı silinsin mi? Asistan çalışmaz.')) sendKey(''); };
+
+      const tip = document.createElement('div'); tip.className = 'notice info';
+      tip.innerHTML = '<b>Paneli sesle yönetin:</b> sağ alttaki AFİLLİ Aİ simgesine dokunup "Seramik kaplamayı 7000 lira yap", "Oud parfümü stokta yok yap", "Tüm ürünlere yüzde 10 zam yap", "Yeni hizmet ekle: Far temizliği 400 lira" ya da "Yayınla" deyin.';
+      c.appendChild(tip);
+    },
+
     github(c) {
       const cfg = gh.cfg();
       const p = document.createElement('div'); p.className = 'panel';
@@ -601,6 +645,17 @@
         } catch (err) { toast(err.message); }
       };
     }
+  };
+
+  /* Panel asistanı (admin-ai.js) için güvenli erişim */
+  window.AFLAdmin = {
+    get data() { return data; },
+    set data(d) { data = d; },
+    markDirty, render, publish, go, uid,
+    serverOn: () => srv.on(),
+    req: (path, init) => srv.req(path, init),
+    headers: x => srv.headers(x),
+    get loggedIn() { return !$('#app').hidden; }
   };
 
   document.addEventListener('DOMContentLoaded', init);
