@@ -67,8 +67,8 @@
     if (mute || !text) return;
     try {
       const r = await fetch(API + '/tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
-      const j = await r.json(); if (r.ok) await V.playPCM(j.audio, j.sampleRate);
-    } catch (e) {}
+      const j = await r.json(); if (r.ok) await V.playPCM(j.audio, j.sampleRate); else await V.fallback(text);
+    } catch (e) { if (!mute) await V.fallback(text); }
   }
   function typing(on) {
     let t = list.querySelector('.ai-typing');

@@ -15,7 +15,20 @@
     return !!ctx;
   }
 
+  // Gemini sesi alınamazsa tarayıcının kendi Türkçe sesiyle oku
+  function fallback(text) {
+    return new Promise(res => {
+      try {
+        const ss = window.speechSynthesis; if (!ss || !text) return res();
+        ss.cancel();
+        const u = new SpeechSynthesisUtterance(String(text).replace(/AFİLLİ Aİ/g, 'Afilli Ey Ay').replace(/AFİLLİOTO/g, 'Afilli Oto').replace(/\bTL\b/g, 'lira'));
+        u.lang = 'tr-TR'; const v = ss.getVoices().find(x => /^tr/i.test(x.lang)); if (v) u.voice = v;
+        u.onend = u.onerror = () => res(); ss.speak(u);
+      } catch (e) { res(); }
+    });
+  }
   function stop() {
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
     if (src) { try { src.onended = null; src.stop(); } catch (e) {} src = null; }
     if (playing) { playing = false; listeners.forEach(f => f(false)); }
   }
@@ -55,5 +68,5 @@
     return r;
   }
 
-  window.AFLVoice = { unlock, playPCM, stop, level, listen, canListen: !!SR, onPlaying: f => listeners.add(f), get playing() { return playing; } };
+  window.AFLVoice = { unlock, playPCM, fallback, stop, level, listen, canListen: !!SR, onPlaying: f => listeners.add(f), get playing() { return playing; } };
 })();

@@ -90,7 +90,8 @@ export default {
         const voice = VOICES.includes((site.settings || {}).assistantVoice) ? site.settings.assistantVoice : 'Kore';
         const cacheKey = 'tts:' + voice + ':' + (await sha256(text)).slice(0, 32);
         if (body.cache) { const hit = await env.AFL.get(cacheKey); if (hit) return json({ audio: hit, sampleRate: 24000, cached: true }); }
-        const audio = await tts(key, text, voice);
+        let audio;
+        try { audio = await tts(key, text, voice); } catch (e) { return json({ error: 'Ses üretilemedi', fallback: true }, 502); }
         if (body.cache) await env.AFL.put(cacheKey, audio, { expirationTtl: 60 * 60 * 24 * 30 });
         return json({ audio, sampleRate: 24000 });
         } catch (e) { await noteProblem(env, e); throw e; }
@@ -120,17 +121,18 @@ export default {
         let body; try { body = await req.json(); } catch (e) { return json({ error: 'Geçersiz istek' }, 400); }
         const key = String(body.key || '').trim();
         if (!key) { await env.AFL.delete('secret:gemini'); return json({ ok: true, removed: true }); }
-        // Gerçek bir deneme isteği: anahtar geçerli ama projede kullanım kapalıysa da yakalanır
-        const t = await fetch(GEMINI + '/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Merhaba' }] }], generationConfig: { maxOutputTokens: 5 } }) });
-        if (!t.ok) {
-          const msg = await t.text();
-          if (/free tier is not available|billing/i.test(msg)) return json({ error: 'Bu anahtarın Google projesinde ücretsiz kullanım kapalı (faturalandırma istiyor). AI Studio\'da "Create API key" deyip YENİ bir proje oluşturarak anahtar alın ya da bu projeye ödeme bilgisi ekleyin.' }, 400);
-          if (t.status === 400 || t.status === 401 || t.status === 403) return json({ error: 'Anahtar geçersiz görünüyor (Gemini ' + t.status + '). Doğru kopyaladığınızdan emin olun.' }, 400);
-          if (t.status !== 429) return json({ error: 'Gemini şu an yanıt vermedi (' + t.status + '). Biraz sonra tekrar deneyin.' }, 400);
+        // Gerçek bir deneme: tüm modeller sırayla denenir. Sadece geçersiz anahtar / faturalandırma engeli reddedilir.
+        let warn = '';
+        try { await gemini(key, TEXT_MODELS, { contents: [{ role: 'user', parts: [{ text: 'Merhaba de.' }] }], generationConfig: { maxOutputTokens: 50 } }); }
+        catch (e) {
+          const m = String(e.message || e);
+          if (/API key not valid|API_KEY_INVALID/i.test(m)) return json({ error: 'Anahtar geçersiz. AI Studio\'dan anahtarı eksiksiz kopyalayıp tekrar yapıştırın.' }, 400);
+          if (/free tier is not available|billing/i.test(m)) return json({ error: 'Bu anahtarın Google projesinde ücretsiz kullanım kapalı (faturalandırma istiyor). AI Studio\'da "Create API key" deyip YENİ bir proje oluşturarak anahtar alın ya da bu projeye ödeme bilgisi ekleyin.' }, 400);
+          warn = 'Anahtar kaydedildi; Google şu an yoğun ya da dakikalık limit doldu, birkaç dakika içinde çalışır. (' + m.replace(/^Gemini yanıt vermedi: /, '').slice(0, 120) + ')';
         }
         await env.AFL.put('secret:gemini', key);
         await env.AFL.delete('state:gemini-problem');
-        return json({ ok: true });
+        return json({ ok: true, warn });
       }
 
       if (req.method === 'PUT' && path === '/data') {
@@ -166,7 +168,7 @@ export default {
 
 /* ================= Sesli asistan yardımcıları ================= */
 const GEMINI = 'https://generativelanguage.googleapis.com/v1beta';
-const TEXT_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
+const TEXT_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest', 'gemini-flash-lite-latest', 'gemini-2.0-flash'];
 const TTS_MODELS = ['gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts'];
 const VOICES = ['Kore', 'Aoede', 'Leda', 'Zephyr', 'Charon', 'Puck', 'Fenrir', 'Orus'];
 const SECTIONS = { hero: 'Ana ekran', hakkimizda: 'Hakkımızda', yikama: 'Oto yıkama', 'pasta-cila': 'Pasta & cila', seramik: 'Seramik kaplama', lastik: 'Lastik değişimi & balans', magaza: 'Mağaza', kampanya: 'Kampanya', randevu: 'Online randevu', iletisim: 'İletişim & konum', sss: 'Sık sorulan sorular' };
@@ -216,11 +218,18 @@ async function noteProblem(env, e) {
 
 async function gemini(key, models, body) {
   let last = '';
+  // Ücretsiz anahtarlarda bazı modellerin kotası/erişimi olmayabilir: sırayla diğer modele geç,
+  // yoğunlukta (429/500/503) kısa bir bekleyip bir kez daha dene. Yalnızca geçersiz anahtarda hemen dur.
   for (const m of models) {
-    const r = await fetch(GEMINI + '/models/' + m + ':generateContent?key=' + encodeURIComponent(key), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    if (r.ok) return r.json();
-    last = r.status + ' ' + (await r.text()).slice(0, 200);
-    if (r.status !== 404 && r.status !== 400 && r.status !== 429 && r.status !== 503) break;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const r = await fetch(GEMINI + '/models/' + m + ':generateContent?key=' + encodeURIComponent(key), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (r.ok) return r.json();
+      const txt = await r.text();
+      last = r.status + ' ' + txt.slice(0, 300);
+      if (/API key not valid|API_KEY_INVALID/i.test(txt)) throw new Error('Gemini yanıt vermedi: ' + last);
+      if (attempt === 0 && (r.status === 429 || r.status >= 500) && !/limit: 0|free tier is not available/i.test(txt)) { await new Promise(res => setTimeout(res, 1200)); continue; }
+      break;
+    }
   }
   throw new Error('Gemini yanıt vermedi: ' + last);
 }

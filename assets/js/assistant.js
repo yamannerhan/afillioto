@@ -119,7 +119,7 @@
   }
   async function speak(text, cache) {
     if (S.mute || !text) return;
-    try { const a = await post('/tts', { text, cache: !!cache }); await V.playPCM(a.audio, a.sampleRate); } catch (e) { /* ses gelmezse yazı yeterli */ }
+    try { const a = await post('/tts', { text, cache: !!cache }); await V.playPCM(a.audio, a.sampleRate); } catch (e) { if (!S.mute) await V.fallback(text); }
   }
   function say(text, cache) { addMsg('model', text); speak(text, cache); }
 

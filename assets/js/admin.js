@@ -569,8 +569,8 @@
       const kr = kp.querySelector('[data-kr]');
       const sendKey = async v => {
         kr.innerHTML = '<div class="notice info">Kaydediliyor…</div>';
-        try { await srv.req('/assistant/key', { method: 'PUT', headers: srv.headers({ 'Content-Type': 'application/json' }), body: JSON.stringify({ key: v }) });
-          kr.innerHTML = '<div class="notice ok">' + (v ? '<b>Anahtar kaydedildi.</b> AFİLLİ Aİ sitede ve panelde hazır.' : 'Anahtar silindi.') + '</div>'; kp.querySelector('[data-k="gkey"]').value = '';
+        try { const res = await srv.req('/assistant/key', { method: 'PUT', headers: srv.headers({ 'Content-Type': 'application/json' }), body: JSON.stringify({ key: v }) });
+          kr.innerHTML = '<div class="notice ' + (res.warn ? 'info' : 'ok') + '">' + (v ? (res.warn ? esc(res.warn) : '<b>Anahtar kaydedildi.</b> AFİLLİ Aİ sitede ve panelde hazır.') : 'Anahtar silindi.') + '</div>'; kp.querySelector('[data-k="gkey"]').value = '';
           if (v && window.AFLAdminAI) window.AFLAdminAI.refresh();
         } catch (e) { kr.innerHTML = '<div class="notice warn">' + esc(e.message) + '</div>'; }
       };
