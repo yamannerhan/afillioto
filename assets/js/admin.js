@@ -546,7 +546,10 @@
       if (!srv.on()) { box.className = 'notice warn'; box.textContent = 'Asistan için kayıt sunucusu gerekli.'; return; }
       fetch(API + '/assistant/status', { cache: 'no-store' }).then(r => r.json()).then(j => {
         box.className = 'notice ' + (j.ready ? 'ok' : 'warn');
-        box.innerHTML = j.ready ? '<b>Gemini anahtarı kayıtlı.</b> Asistan sitede ' + (s.assistantEnabled === false ? 'kapalı.' : 'açık ve çalışıyor.') : '<b>Gemini anahtarı henüz girilmedi.</b> Aşağıdan bir kez girin; bir daha sorulmaz.';
+        box.innerHTML = j.ready ? '<b>Gemini anahtarı kayıtlı.</b> Asistan sitede ' + (s.assistantEnabled === false ? 'kapalı.' : 'açık ve çalışıyor.')
+          : j.problem === 'billing' ? '<b>Anahtar kayıtlı ama Google bu projede ücretsiz kullanıma izin vermiyor.</b> AI Studio\'da <b>Create API key</b> → <b>yeni proje oluştur</b> ile yeni anahtar alıp aşağıya kaydedin (ya da projeye ödeme bilgisi ekleyin). O zamana kadar asistan sitede gizli.'
+          : j.problem === 'key' ? '<b>Kayıtlı anahtar çalışmıyor.</b> Aşağıdan yeni bir anahtar kaydedin. O zamana kadar asistan sitede gizli.'
+          : '<b>Gemini anahtarı henüz girilmedi.</b> Aşağıdan bir kez girin; bir daha sorulmaz.';
       }).catch(() => { box.className = 'notice warn'; box.textContent = 'Sunucuya ulaşılamadı.'; });
 
       formPanel(c, 'Asistan ayarları', 'Asistan sitedeki tüm fiyat, hizmet, ürün, kampanya ve SSS bilgilerini otomatik bilir. Değişiklikten sonra <b>Yayınla</b>\'ya basın.', [

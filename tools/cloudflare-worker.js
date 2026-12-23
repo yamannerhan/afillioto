@@ -69,7 +69,8 @@ export default {
       if (req.method === 'GET' && path === '/assistant/status') {
         const key = await env.AFL.get('secret:gemini');
         let st = {}; try { st = JSON.parse(await getData()).settings || {}; } catch (e) {}
-        return json({ ready: !!key, enabled: st.assistantEnabled !== false });
+        const problem = key ? await env.AFL.get('state:gemini-problem') : null;
+        return json({ ready: !!key && !problem, enabled: st.assistantEnabled !== false, keySaved: !!key, problem: problem || '' });
       }
       if (req.method === 'POST' && (path === '/assistant' || path === '/tts')) {
         if (!ORIGINS.includes(origin)) return json({ error: 'İzin verilmeyen kaynak' }, 403);
@@ -80,6 +81,8 @@ export default {
         let body; try { body = await req.json(); } catch (e) { return json({ error: 'Geçersiz istek' }, 400); }
         const site = JSON.parse(await getData());
         if (site.settings && site.settings.assistantEnabled === false) return json({ error: 'Asistan kapalı' }, 503);
+        if (await env.AFL.get('state:gemini-problem')) return json({ error: 'Asistan şu an kullanılamıyor' }, 503);
+        try {
         if (path === '/assistant') return json(await assistantReply(key, site, body));
         // /tts: tanıtım metinleri KV'de önbelleklenir (aynı metin tekrar üretilmez)
         const text = String(body.text || '').slice(0, 900).trim();
@@ -90,6 +93,7 @@ export default {
         const audio = await tts(key, text, voice);
         if (body.cache) await env.AFL.put(cacheKey, audio, { expirationTtl: 60 * 60 * 24 * 30 });
         return json({ audio, sampleRate: 24000 });
+        } catch (e) { await noteProblem(env, e); throw e; }
       }
 
       // ---- şifre gerekli ----
@@ -109,16 +113,23 @@ export default {
         const key = await env.AFL.get('secret:gemini');
         if (!key) return json({ error: 'Gemini anahtarı kayıtlı değil. Panelde Sesli Asistan bölümünden ekleyin.' }, 503);
         let body; try { body = await req.json(); } catch (e) { return json({ error: 'Geçersiz istek' }, 400); }
-        return json(await adminAssistant(key, body));
+        try { return json(await adminAssistant(key, body)); } catch (e) { await noteProblem(env, e); throw e; }
       }
 
       if (req.method === 'PUT' && path === '/assistant/key') {
         let body; try { body = await req.json(); } catch (e) { return json({ error: 'Geçersiz istek' }, 400); }
         const key = String(body.key || '').trim();
         if (!key) { await env.AFL.delete('secret:gemini'); return json({ ok: true, removed: true }); }
-        const t = await fetch(GEMINI + '/models?key=' + encodeURIComponent(key));
-        if (!t.ok) return json({ error: 'Anahtar geçersiz görünüyor (Gemini ' + t.status + ')' }, 400);
+        // Gerçek bir deneme isteği: anahtar geçerli ama projede kullanım kapalıysa da yakalanır
+        const t = await fetch(GEMINI + '/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(key), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Merhaba' }] }], generationConfig: { maxOutputTokens: 5 } }) });
+        if (!t.ok) {
+          const msg = await t.text();
+          if (/free tier is not available|billing/i.test(msg)) return json({ error: 'Bu anahtarın Google projesinde ücretsiz kullanım kapalı (faturalandırma istiyor). AI Studio\'da "Create API key" deyip YENİ bir proje oluşturarak anahtar alın ya da bu projeye ödeme bilgisi ekleyin.' }, 400);
+          if (t.status === 400 || t.status === 401 || t.status === 403) return json({ error: 'Anahtar geçersiz görünüyor (Gemini ' + t.status + '). Doğru kopyaladığınızdan emin olun.' }, 400);
+          if (t.status !== 429) return json({ error: 'Gemini şu an yanıt vermedi (' + t.status + '). Biraz sonra tekrar deneyin.' }, 400);
+        }
         await env.AFL.put('secret:gemini', key);
+        await env.AFL.delete('state:gemini-problem');
         return json({ ok: true });
       }
 
@@ -194,6 +205,13 @@ function siteKnowledge(d) {
   L.push('KATEGORİLER: ' + (d.categories || []).map(x => x.name + ' (id:' + x.id + ')').join(', '));
   L.push('AÇILABİLEN SAYFALAR (goto): ' + Object.entries(SECTIONS).map(([k, v]) => '#' + k + ' = ' + v).join(', ') + ', magaza.html = tüm ürünler, magaza.html?urun=<ürün id> = ürün detayı, magaza.html?kategori=<kategori id> = kategori, whatsapp = WhatsApp sohbeti, ara = telefonla arama, yol = yol tarifi');
   return L.join('\n');
+}
+
+// Faturalandırma / anahtar sorunu olursa site asistanı otomatik gizlenir (1 saat sonra yeniden denenir)
+async function noteProblem(env, e) {
+  const m = String(e && e.message || e);
+  if (/free tier is not available|billing/i.test(m)) await env.AFL.put('state:gemini-problem', 'billing', { expirationTtl: 3600 });
+  else if (/API key not valid|API_KEY_INVALID|PERMISSION_DENIED/i.test(m)) await env.AFL.put('state:gemini-problem', 'key', { expirationTtl: 3600 });
 }
 
 async function gemini(key, models, body) {
